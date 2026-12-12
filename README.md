@@ -5,7 +5,10 @@ A responsive, construction-themed studio website with Supabase-backed player acc
 ## Live features in the site code
 
 - Email/password sign-up and sign-in using Supabase Auth.
-- Player profiles with username, display name, bio, and public/private visibility.
+- Custom player pages at `/u/username`, with avatar, banner, display name, username, and bio.
+- Avatar and banner uploads to the public `profile-media` Supabase Storage bucket (5 MB maximum; JPG, PNG, WebP).
+- Public/private profile visibility; private pages are not publicly readable.
+- Profile stats show the exact total number of earned achievements as a single number (no percentage or fraction).
 - Profile editing and sign-out.
 - Player library and achievement display (empty until games and awards are added).
 - Studio games catalogue remains **Coming Soon**.
@@ -19,17 +22,17 @@ A responsive, construction-themed studio website with Supabase-backed player acc
 - Frontend uses the Supabase publishable key embedded in `index.html`. This key is designed for public clients; never add a service-role or secret key to the website or a game build.
 
 The database schema includes:
-- `profiles`: player identity and privacy settings.
+- `profiles`: player identity, avatar/banner URLs, and privacy settings.
 - `games`: studio game catalogue.
 - `achievements`: achievement definitions.
 - `user_games`: player game entitlements.
 - `user_achievements`: unlocked player achievements.
 
-Row Level Security is enabled on all five tables. Public profiles and published catalogue data can be read publicly; private profile data and player library/achievement rows are restricted by policy. New auth users receive a profile row automatically.
+Row Level Security is enabled on all five tables. Public profiles and published catalogue data can be read publicly; private profile data and player library/achievement rows are restricted by policy. Public profile pages show a player's owned games and earned achievement total only when their profile is public. New auth users receive a profile row automatically.
 
 ## Authentication setup
 
-In the Supabase Dashboard, review **Authentication → URL Configuration** and set the production Site URL to your actual website URL (for example, the GitHub Pages URL once Pages is enabled). Add local development URLs to the redirect allow list if needed. Review email confirmation and password recovery settings before inviting users.
+In the GitHub repository, enable **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**. The `404.html` fallback supports clean `/u/username` profile paths on GitHub Pages. Then, in the Supabase Dashboard, review **Authentication → URL Configuration** and set the production Site URL to your actual website URL (for example, the GitHub Pages URL once Pages is enabled). Add local development URLs to the redirect allow list if needed. Review email confirmation and password recovery settings before inviting users.
 
 ## Shared identity for future games
 
