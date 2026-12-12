@@ -169,8 +169,7 @@ async function publishAnnouncement(e){
  e.preventDefault();if(!isJacob())return alert('Only Jacob can publish announcements.');
  const form=e.currentTarget,btn=form.querySelector('button[type=submit]'),status=document.getElementById('announcementStatus');
  const title=document.getElementById('announcementTitle').value.trim(),body=document.getElementById('announcementBody').value.trim(),category=document.getElementById('announcementCategory').value;
- const question=document.getElementById('announcementPollQuestion').value.trim(),options=document.getElementById('announcementPollOptions').value.split('
-').map(x=>x.trim()).filter(Boolean),files=Array.from(document.getElementById('announcementFiles').files||[]);
+ const question=document.getElementById('announcementPollQuestion').value.trim(),options=document.getElementById('announcementPollOptions').value.split('\\n').map(x=>x.trim()).filter(Boolean),files=Array.from(document.getElementById('announcementFiles').files||[]);
  if(!title||!body){alert('Add a title and announcement text.');return;}
  if(question&&options.length<2){alert('A poll needs at least two options.');return;}
  if(files.some(file=>file.size>10*1024*1024)){alert('Each attachment must be 10 MB or smaller.');return;}
