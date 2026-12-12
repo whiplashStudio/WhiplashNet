@@ -1,33 +1,42 @@
 # Wiplash Studios
 
-A responsive, construction-themed landing site for Wiplash Studios.
+A responsive, construction-themed studio website with Supabase-backed player accounts.
 
-## Preview
+## Live features in the site code
 
-The site is a static HTML/CSS/JS experience in `index.html`. It includes:
-- Studio home page with an under-construction visual identity.
-- Games catalogue with a Coming Soon state.
-- Player library sections for owned games, achievements, and studio sale listings.
-- Community/profile and account settings pages.
-- Sign-in and account creation UI previews.
+- Email/password sign-up and sign-in using Supabase Auth.
+- Player profiles with username, display name, bio, and public/private visibility.
+- Profile editing and sign-out.
+- Player library and achievement display (empty until games and awards are added).
+- Studio games catalogue remains **Coming Soon**.
+- Studio sale information is display-only; the website does not process purchases.
 
-## Important: authentication is not connected yet
+## Supabase project
 
-The current sign-in/create-account screens are intentionally previews. They do not create accounts, store passwords, or send credentials anywhere. Do not treat browser-only storage as secure authentication.
+- Project: **Wiplash Studios**
+- Region: **Europe (London)**
+- Project URL: https://nwwrmrirecrbgqsvxmtv.supabase.co
+- Frontend uses the Supabase publishable key embedded in `index.html`. This key is designed for public clients; never add a service-role or secret key to the website or a game build.
 
-## Planned shared account architecture
+The database schema includes:
+- `profiles`: player identity and privacy settings.
+- `games`: studio game catalogue.
+- `achievements`: achievement definitions.
+- `user_games`: player game entitlements.
+- `user_achievements`: unlocked player achievements.
 
-To make one Wiplash identity work on both the website and future games, connect both clients to the same backend identity service:
+Row Level Security is enabled on all five tables. Public profiles and published catalogue data can be read publicly; private profile data and player library/achievement rows are restricted by policy. New auth users receive a profile row automatically.
 
-1. **Identity** — a server-side authentication provider (for example, Supabase Auth, Firebase Auth, or a custom service) issues and validates sessions/tokens.
-2. **Player profile** — a server-owned player record keyed by an immutable account UUID; public display name, avatar, and privacy settings live here.
-3. **Game linking** — each game authenticates against the same service using a platform-appropriate secure flow. Never embed admin/service-role secrets in a game client.
-4. **Entitlements** — the backend records owned game entitlements and validates them; the website displays them but does not sell games.
-5. **Achievements** — game clients submit achievement events to a validated backend endpoint; the website reads the player's achievements.
-6. **Studio offers** — the website can display sale announcements and pricing information, with purchase links/actions intentionally omitted.
+## Authentication setup
 
-Before enabling real registration, choose the identity provider and configure its project, allowed origins, email verification, password reset, session handling, privacy policy, and account deletion flow. Add server-side authorization and rate limiting for profile, entitlement, and achievement APIs.
+In the Supabase Dashboard, review **Authentication → URL Configuration** and set the production Site URL to your actual website URL (for example, the GitHub Pages URL once Pages is enabled). Add local development URLs to the redirect allow list if needed. Review email confirmation and password recovery settings before inviting users.
+
+## Shared identity for future games
+
+A future game client can authenticate against this same Supabase project and use the Supabase Auth user UUID as the stable Wiplash player ID. Use the official Supabase client for the game engine/platform and validate player sessions on trusted backend services. Never embed the service-role key in a website or game client.
+
+Game servers should be the trusted writers for `user_games` and `user_achievements`; clients must not be allowed to grant themselves game ownership or achievements. The current website only reads these collections.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static web server.
+Open `index.html` in a browser or serve the repository root with any static web server. The page loads Supabase JS v2 from jsDelivr.
