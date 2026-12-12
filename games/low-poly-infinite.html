@@ -16,7 +16,8 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const sb=window.supabase.createClient('https://nwwrmrirecrbgqsvxmtv.supabase.co','sb_publishable_OyhoamHKxJRj46ACvGov8g_LH2-pvQ_');
-document.getElementById('buildPicker').addEventListener('change',e=>{const p=document.getElementById('play');p.href=e.target.value;p.textContent=e.target.value.includes('1.0.0')?'PLAY CLASSIC 1.0.0 ↗':'PLAY LATEST BUILD ↗';});\nconst buy=document.getElementById('buy'),owned=document.getElementById('owned'),play=document.getElementById('play'),refund=document.getElementById('refund'),status=document.getElementById('status');
+document.getElementById('buildPicker').addEventListener('change',e=>{const p=document.getElementById('play');p.href=e.target.value;p.textContent=e.target.value.includes('1.0.0')?'PLAY CLASSIC 1.0.0 ↗':'PLAY LATEST BUILD ↗';});
+const buy=document.getElementById('buy'),owned=document.getElementById('owned'),play=document.getElementById('play'),refund=document.getElementById('refund'),status=document.getElementById('status');
 async function refresh(){
  const {data:{user},error:authError}=await sb.auth.getUser();
  if(authError)throw authError;
