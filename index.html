@@ -18,6 +18,12 @@ footer{max-width:1240px;margin:auto;padding:32px clamp(20px,5vw,76px);display:fl
 @media(max-width:760px){.nav{display:none}.mobile-menu{display:block}.hero{grid-template-columns:1fr;padding:55px 0}.hero h1{letter-spacing:-4px}.visual{height:300px}.cards{grid-template-columns:1fr}.section-head{display:block}.blueprint{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr}.side{display:flex;overflow:auto}.side button{white-space:nowrap;width:auto}.actions .btn{padding:9px 10px}.hero{min-height:0}footer{gap:15px;flex-wrap:wrap}}
 
 .profile-cover{height:210px;background:#30382b center/cover no-repeat;border:1px solid var(--line);position:relative;margin:-1px -1px 0}.profile-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17191699,transparent 65%)}.profile-identity{display:flex;align-items:end;gap:18px;padding:0 22px;margin-top:-48px;position:relative;z-index:1}.profile-avatar{width:104px;height:104px;border:4px solid var(--panel);background:#c5f36a center/cover no-repeat;display:grid;place-items:center;color:#171916;font-size:34px;font-weight:700;flex-shrink:0}.profile-name{padding-bottom:8px}.profile-name h2{font-size:28px;margin:5px 0}.profile-meta{color:var(--muted);font:11px var(--mono)}.profile-bio{padding:12px 22px;color:var(--muted);line-height:1.7;font-size:13px}.profile-stats{display:flex;gap:12px;padding:8px 22px 20px}.profile-stat{border:1px solid var(--line);padding:14px 18px;min-width:150px}.profile-stat b{display:block;color:var(--lime);font:25px var(--mono)}.profile-stat span{font:9px var(--mono);letter-spacing:1px;color:var(--muted)}.profile-collection{padding:18px 22px;border-top:1px solid var(--line)}.profile-collection h3{margin:0 0 12px;font-size:16px}.profile-collection p{color:var(--muted);font-size:12px;line-height:1.6}.upload-preview{display:flex;gap:14px;align-items:center;margin-top:8px}.upload-preview img{width:76px;height:54px;object-fit:cover;border:1px solid var(--line);background:#171916}.upload-preview.avatar-preview img{width:58px;height:58px;border-radius:50%}
+
+.jupiter-teaser{display:grid;grid-template-columns:1fr 220px;align-items:center;gap:30px;margin:30px 0 0;padding:26px 34px;border:1px solid #64734a;background:radial-gradient(ellipse at 82% 50%,#8ebc2915,transparent 42%),#1b2019;position:relative;overflow:hidden}
+.jupiter-teaser:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 27px,#c5f36a08 28px 29px);pointer-events:none}
+.jupiter-copy,.jupiter-art{position:relative;z-index:1}.jupiter-copy .eyebrow{color:#c5f36a}.jupiter-copy h2{font-size:clamp(24px,3vw,36px);letter-spacing:-1.5px;margin:10px 0}.jupiter-copy p{max-width:510px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}.jupiter-stamp{display:inline-block;margin-top:17px;color:#c5f36a;font:9px var(--mono);letter-spacing:1.5px;border:1px solid #64734a;padding:7px 9px}.jupiter-art{width:100%;max-width:210px;justify-self:center;filter:drop-shadow(0 0 18px #c5f36a20)}.jupiter-art svg{display:block;width:100%;height:auto}.jupiter-art .planet-line{fill:none;stroke:#c5f36a;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}.jupiter-art .fine-line{fill:none;stroke:#c5f36a;stroke-width:.65;opacity:.55}.jupiter-art .planet-dot{fill:#c5f36a}
+@media(max-width:760px){.jupiter-teaser{grid-template-columns:1fr;padding:23px}.jupiter-art{width:155px;grid-row:1;justify-self:start;margin-bottom:4px}}
+
 </style>
 </head>
 <body><div class="grain"></div>
@@ -29,6 +35,29 @@ footer{max-width:1240px;margin:auto;padding:32px clamp(20px,5vw,76px);display:fl
 <div class="hero"><div><div class="eyebrow">/// SITE STATUS: UNDER CONSTRUCTION</div><h1>BUILT FOR<br>THE <span>PLAYERS.</span></h1><p>Welcome to Wiplash Studios. Our home on the internet is taking shape. Follow the build, meet the community, and get ready for what's coming next.</p><div class="hero-cta"><button class="btn primary" onclick="openAuth('signup')">Join the site ↗</button><button class="btn" onclick="showView('games')">Explore the studio</button></div></div>
 <div class="visual"><div class="sun"></div><div class="crane"></div><div class="hook"></div><div class="building"></div><div class="visual-code">W/S — PROJECT 001<br>FOUNDATION: IN PROGRESS<br>EST. LOADING...</div><div class="visual-label">FIG 01. — THE NEXT CHAPTER</div></div></div>
 <div class="ticker">THE STUDIO IS UNDER CONSTRUCTION <span>✳</span> GAMES ARE IN DEVELOPMENT <span>✳</span> YOUR NEXT ADVENTURE STARTS HERE <span>✳</span> THE STUDIO IS UNDER CONSTRUCTION</div>
+<section class="jupiter-teaser" aria-label="A quiet preview of an upcoming project">
+  <div class="jupiter-copy">
+    <div class="eyebrow">/// INCOMING TRANSMISSION — UNCLASSIFIED</div>
+    <h2>Somewhere out there, something is waiting.</h2>
+    <p>We've picked up a signal from a place you might recognise. That's all we're saying for now. Keep your eyes on the sky.</p>
+    <span class="jupiter-stamp">PROJECT STATUS: EYES ONLY</span>
+  </div>
+  <div class="jupiter-art" aria-hidden="true">
+    <svg viewBox="0 0 220 190" role="img">
+      <defs><clipPath id="jupiterClip"><circle cx="110" cy="91" r="61"/></clipPath></defs>
+      <circle class="fine-line" cx="110" cy="91" r="72"/>
+      <ellipse class="planet-line" cx="110" cy="91" rx="61" ry="61"/>
+      <g clip-path="url(#jupiterClip)">
+        <path class="planet-line" d="M43 62 Q78 48 111 61 T177 58 M40 78 Q77 68 110 79 T181 75 M43 96 Q78 87 110 97 T177 94 M46 114 Q78 105 110 115 T174 112 M56 132 Q83 124 110 133 T163 130"/>
+        <path class="fine-line" d="M50 52 Q78 58 93 52 M123 52 Q150 57 169 51 M45 88 Q72 94 90 88 M132 105 Q154 111 176 104 M63 145 Q92 138 116 145"/>
+        <path class="planet-line" d="M125 104 Q136 97 148 103 Q153 108 146 113 Q135 118 126 111 Q122 108 125 104Z"/>
+      </g>
+      <path class="fine-line" d="M28 91H13 M207 91H192 M110 10V2 M110 180V172"/>
+      <circle class="planet-dot" cx="110" cy="19" r="1.8"/><circle class="planet-dot" cx="181" cy="48" r="1.3"/><circle class="planet-dot" cx="40" cy="139" r="1.3"/>
+      <path class="fine-line" d="M24 34l8 0m-4-4v8 M184 148l8 0m-4-4v8"/>
+    </svg>
+  </div>
+</section>
 <div class="section"><div class="section-head"><div><div class="eyebrow">/// WHAT'S IN THE WORKS</div><h2>A studio taking shape.</h2></div><p>No releases just yet. We're laying the foundations for something worth playing.</p></div><div class="cards"><article class="card"><div class="number">01 / THE GAMES</div><h3>Coming soon.</h3><p>Our game catalogue is being built. When projects are ready, you'll find their details here.</p><span class="tag">In development</span></article><article class="card"><div class="number">02 / YOUR ACCOUNT</div><h3>One studio ID.</h3><p>A home for your public profile, owned games and achievements across the Wiplash ecosystem.</p><span class="tag">Foundation planned</span></article><article class="card"><div class="number">03 / THE COMMUNITY</div><h3>Your player space.</h3><p>Set up your profile, choose what to share and keep your studio activity together.</p><span class="tag">Coming soon</span></article></div></div>
 <div class="section"><div class="blueprint"><div><div class="eyebrow">/// THE BLUEPRINT</div><h3>One account.<br>Website and game.</h3><p>The long-term plan is a shared Wiplash account: sign in on the website and, when game support is added, use the same identity in-game. Your library and achievements can then follow you between experiences.</p></div><div class="specs"><div class="spec"><b>01 — PROFILE</b><span>Public player identity</span></div><div class="spec"><b>02 — LIBRARY</b><span>Games you own</span></div><div class="spec"><b>03 — ACHIEVEMENTS</b><span>Your milestones</span></div><div class="spec"><b>04 — DISCOVER</b><span>Studio news and sales</span></div></div></div></div>
 </section>
