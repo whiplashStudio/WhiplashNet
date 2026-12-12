@@ -11,7 +11,7 @@ A responsive, construction-themed studio website with Supabase-backed player acc
 - Profile stats show the exact total number of earned achievements as a single number (no percentage or fraction).
 - Profile editing and sign-out.
 - Player library and achievement display (empty until games and awards are added).
-- Studio games catalogue remains **Coming Soon**.
+- LOW POLY: INFINITE is available as a free-to-claim browser shooter with a standalone details page and playable builds.
 - Studio sale information is display-only; the website does not process purchases.
 
 ## Supabase project
@@ -50,3 +50,4 @@ Open `index.html` in a browser or serve the repository root with any static web 
 The Announcements tab is powered by Supabase and includes studio news, upcoming-game updates, development posts, pinned announcements, polls, and file attachments. Posting, editing, pinning, and deleting announcements is restricted by database policies to Jacob's existing account. Visitors can read published posts and poll results; signed-in players can vote once per poll.
 
 The Supabase migration `announcements_polls_and_attachments` creates the announcement and poll tables plus the public `announcement-files` Storage bucket (10 MB per file; PNG, JPG, WebP, PDF, TXT, and ZIP). A follow-up migration makes poll results publicly readable.
+\n\n## LOW POLY: INFINITE version archive\n\n- `play/low-poly-infinite.html` is the latest build (currently 1.1.0).\n- `play/versions/1.0.0.html` preserves the original launch build.\n- Keep every published version in its own immutable `play/versions/<version>.html` file; never replace an archived build. Add each new version to the selectors on the game details page and in the current game HUD.\n- Build 1.1.0 adds synthesized Web Audio sound effects, more detailed low-poly enemy models, and a redesigned arena with cover, towers, crystal landmarks, and a perimeter ring.\n
