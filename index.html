@@ -130,7 +130,7 @@ function showWhipchaCaptcha(){
 }
 function loadWhipchaLibrary(){
  return new Promise((resolve,reject)=>{
-  const urls=['https://cdn.jsdelivr.net/gh/whiplashStudio/Whipcha@a09cc8a801e7f464398e282a1001177dc5a391e4/embed.js','https://raw.githubusercontent.com/whiplashStudio/Whipcha/a09cc8a801e7f464398e282a1001177dc5a391e4/embed.js'];
+  const urls=['https://cdn.jsdelivr.net/gh/whiplashStudio/Whipcha@8451ede1fc173954cb4bd9cba075e18d70fd353c/embed.js','https://raw.githubusercontent.com/whiplashStudio/Whipcha/8451ede1fc173954cb4bd9cba075e18d70fd353c/embed.js'];
   let index=0;
   function next(){
    if(window.Whipcha&&typeof window.Whipcha.render==='function'){resolve();return;}
