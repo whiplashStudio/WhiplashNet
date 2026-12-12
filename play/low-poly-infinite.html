@@ -34,13 +34,36 @@ const TROPHY_DEFS=[
  {id:'score_1000',name:'Four Digits',desc:'Earn 1,000 points in one run.',tier:'GOLD',icon:'★'}
 ];
 function trophyStore(){try{return JSON.parse(localStorage.getItem('whiplash.trophies.v1')||'{}')}catch{return {}}}
+let trophyToastQueue=[],trophyToastBusy=false;
+function showTrophyToast(def){
+ trophyToastQueue.push(def);
+ if(trophyToastBusy)return;
+ const showNext=()=>{
+  const item=trophyToastQueue.shift();
+  if(!item){trophyToastBusy=false;return;}
+  trophyToastBusy=true;
+  const el=document.createElement('div');el.id='trophy-unlock-toast';
+  el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+  el.style.cssText='position:fixed;z-index:20;top:22px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 28px));padding:15px 18px;background:linear-gradient(135deg,#202b1b,#111810);border:1px solid #c5f36a;box-shadow:0 12px 45px #000b;color:#f1f0e8;font-family:Space Grotesk,sans-serif;display:flex;align-items:center;gap:14px;animation:trophyPop .28s ease-out';
+  const style=document.createElement('style');style.textContent='@keyframes trophyPop{from{opacity:0;transform:translate(-50%,-12px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}';
+  if(!document.getElementById('trophy-toast-style')){style.id='trophy-toast-style';document.head.append(style);}
+  const icon=document.createElement('div');icon.textContent=item.icon;icon.style.cssText='width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;background:#c5f36a18;border:1px solid #82966b;color:#c5f36a;font-size:25px';
+  const copy=document.createElement('div');copy.style.cssText='min-width:0;flex:1';
+  const eyebrow=document.createElement('div');eyebrow.textContent='TROPHY UNLOCKED  ·  '+item.tier;eyebrow.style.cssText='font:9px DM Mono,monospace;letter-spacing:1.5px;color:#c5f36a;margin-bottom:5px';
+  const name=document.createElement('div');name.textContent=item.name;name.style.cssText='font-size:18px;font-weight:700;line-height:1.2;margin-bottom:4px';
+  const desc=document.createElement('div');desc.textContent=item.desc;desc.style.cssText='font-size:12px;color:#b7c0aa;line-height:1.4';
+  copy.append(eyebrow,name,desc);el.append(icon,copy);document.body.append(el);
+  setTimeout(()=>{el.style.transition='opacity .25s,transform .25s';el.style.opacity='0';el.style.transform='translate(-50%,-10px)';setTimeout(()=>{el.remove();setTimeout(showNext,180);},260);},3600);
+ };
+ showNext();
+}
 function awardTrophy(id){
  const def=TROPHY_DEFS.find(x=>x.id===id);if(!def)return;
  const all=trophyStore();all[TROPHY_GAME]=all[TROPHY_GAME]||{};
  if(all[TROPHY_GAME][id])return;
  all[TROPHY_GAME][id]={unlockedAt:new Date().toISOString()};
  try{localStorage.setItem('whiplash.trophies.v1',JSON.stringify(all));}catch(e){console.warn('Could not save trophy',e);}
- toast('TROPHY UNLOCKED · '+def.name);
+ showTrophyToast(def);
 }
 function checkTrophies(){
  if(player.kills>=1)awardTrophy('first_kill');
