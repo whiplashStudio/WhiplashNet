@@ -102,14 +102,30 @@ footer{max-width:1240px;margin:auto;padding:32px clamp(20px,5vw,76px);display:fl
 
 const WHIPCHA_API='https://square-firefly-0697.azureytsupport.workers.dev/';
 const WHIPCHA_SITEKEY='whipcha_demo_public_key';
-let whipchaWidgetInstance=null;
+let whipchaWidgetInstance=null,whipchaSuccessObserver=null;
+function closeWhipchaCaptcha(){
+ const overlay=document.getElementById('whipchaOverlay'),root=document.getElementById('whipchaWidget');
+ if(!overlay)return;
+ overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';
+ if(whipchaSuccessObserver){whipchaSuccessObserver.disconnect();whipchaSuccessObserver=null;}
+ if(root)root.innerHTML='';
+ whipchaWidgetInstance=null;
+}
 function showWhipchaCaptcha(){
  const overlay=document.getElementById('whipchaOverlay'),root=document.getElementById('whipchaWidget');
  if(!overlay||!root||overlay.classList.contains('show'))return;
  overlay.classList.add('show');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
  if(!window.Whipcha){root.textContent='Whipcha security check could not load. Check your connection or content blocker, then refresh.';return;}
  root.innerHTML='';
- try{whipchaWidgetInstance=Whipcha.render(root,{apiUrl:WHIPCHA_API,sitekey:WHIPCHA_SITEKEY,onSuccess:()=>{overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';root.innerHTML='';whipchaWidgetInstance=null;}});}
+ try{
+  whipchaWidgetInstance=Whipcha.render(root,{apiUrl:WHIPCHA_API,sitekey:WHIPCHA_SITEKEY,onSuccess:()=>{closeWhipchaCaptcha();}});
+  if(whipchaSuccessObserver)whipchaSuccessObserver.disconnect();
+  whipchaSuccessObserver=new MutationObserver(()=>{
+   const success=root.querySelector('.whipcha-message.success');
+   if(success||root.textContent.includes('Verification complete'))closeWhipchaCaptcha();
+  });
+  whipchaSuccessObserver.observe(root,{childList:true,subtree:true,characterData:true});
+ }
  catch(error){root.textContent='Verification is temporarily unavailable. Please refresh and try again.';console.error('Whipcha failed to load:',error);}
 }
 function loadWhipchaLibrary(){
