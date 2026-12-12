@@ -43,3 +43,10 @@ Game servers should be the trusted writers for `user_games` and `user_achievemen
 ## Run locally
 
 Open `index.html` in a browser or serve the repository root with any static web server. The page loads Supabase JS v2 from jsDelivr.
+
+
+## Studio announcements
+
+The Announcements tab is powered by Supabase and includes studio news, upcoming-game updates, development posts, pinned announcements, polls, and file attachments. Posting, editing, pinning, and deleting announcements is restricted by database policies to Jacob's existing account. Visitors can read published posts and poll results; signed-in players can vote once per poll.
+
+The Supabase migration `announcements_polls_and_attachments` creates the announcement and poll tables plus the public `announcement-files` Storage bucket (10 MB per file; PNG, JPG, WebP, PDF, TXT, and ZIP). A follow-up migration makes poll results publicly readable.
