@@ -263,7 +263,7 @@ async function deleteAnnouncement(id){if(!isJacob()||!confirm('Delete this annou
 window.castAnnouncementVote=castAnnouncementVote;window.editAnnouncement=editAnnouncement;window.deleteAnnouncement=deleteAnnouncement;
 
 sb.auth.onAuthStateChange(()=>{setTimeout(refreshAccount,0);});
-(async()=>{const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;await refreshAccount();const pathMatch=location.pathname.match(/^\/u\/([^/]+)\/?$/i);const requested=new URLSearchParams(location.search).get('u')||(pathMatch?safeDecodeURIComponent(pathMatch[1]):null);if(requested){showView('profile');await renderProfile();}})();
+(async()=>{if(new URLSearchParams(location.search).get('signin')==='1')openAuth('signin');const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;await refreshAccount();const pathMatch=location.pathname.match(/^\/u\/([^/]+)\/?$/i);const requested=new URLSearchParams(location.search).get('u')||(pathMatch?safeDecodeURIComponent(pathMatch[1]):null);if(requested){showView('profile');await renderProfile();}})();
 window.showView=showView;window.openAuth=openAuth;window.closeAuth=closeAuth;window.signOut=signOut;window.renderProfile=renderProfile;window.showWhipchaCaptcha=showWhipchaCaptcha;initWhipcha();
 </script>
 </body></html>
