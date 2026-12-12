@@ -21,7 +21,36 @@ for(let i=0;i<8;i++){const a=i*Math.PI/4,x=Math.sin(a)*23,z=Math.cos(a)*23,tower
 for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.sin(a)*13,z=Math.cos(a)*13,ped=new THREE.Mesh(new THREE.CylinderGeometry(.6,.85,.55,6),stone),gem=new THREE.Mesh(new THREE.OctahedronGeometry(.72,0),crystal);ped.position.set(x,.28,z);gem.position.set(x,1.05,z);gem.rotation.set(.2,a,.35);ped.castShadow=gem.castShadow=true;scene.add(ped,gem);}
 const arenaRing=new THREE.Mesh(new THREE.TorusGeometry(15,.09,4,64),new THREE.MeshBasicMaterial({color:0x9bc86b}));arenaRing.rotation.x=Math.PI/2;arenaRing.position.y=.08;scene.add(arenaRing);
 
-const player={health:100,score:0,kills:0,wave:1};let enemies=[],shots=[],keys={},running=false,gameOver=false,paused=false,lastSpawn=0,spawnGap=1.5,yaw=0,pitch=0,mouseDown=false;
+const player={health:100,score:0,kills:0,wave:1};
+// Whiplash trophy system — browser-local progress for this game.
+const TROPHY_GAME='low-poly-infinite-shooter';
+const TROPHY_DEFS=[
+ {id:'first_run',name:'Drop In',desc:'Start your first run.',tier:'BRONZE',icon:'▶'},
+ {id:'first_kill',name:'First Blood',desc:'Eliminate your first sentinel.',tier:'BRONZE',icon:'✦'},
+ {id:'kills_10',name:'Scrap Collector',desc:'Eliminate 10 sentinels in one run.',tier:'BRONZE',icon:'⚙'},
+ {id:'kills_50',name:'Exterminator',desc:'Eliminate 50 sentinels in one run.',tier:'SILVER',icon:'✹'},
+ {id:'wave_5',name:'Still Standing',desc:'Reach wave 5.',tier:'SILVER',icon:'◆'},
+ {id:'wave_10',name:'Unbreakable',desc:'Reach wave 10.',tier:'GOLD',icon:'⬟'},
+ {id:'score_1000',name:'Four Digits',desc:'Earn 1,000 points in one run.',tier:'GOLD',icon:'★'}
+];
+function trophyStore(){try{return JSON.parse(localStorage.getItem('whiplash.trophies.v1')||'{}')}catch{return {}}}
+function awardTrophy(id){
+ const def=TROPHY_DEFS.find(x=>x.id===id);if(!def)return;
+ const all=trophyStore();all[TROPHY_GAME]=all[TROPHY_GAME]||{};
+ if(all[TROPHY_GAME][id])return;
+ all[TROPHY_GAME][id]={unlockedAt:new Date().toISOString()};
+ try{localStorage.setItem('whiplash.trophies.v1',JSON.stringify(all));}catch(e){console.warn('Could not save trophy',e);}
+ toast('TROPHY UNLOCKED · '+def.name);
+}
+function checkTrophies(){
+ if(player.kills>=1)awardTrophy('first_kill');
+ if(player.kills>=10)awardTrophy('kills_10');
+ if(player.kills>=50)awardTrophy('kills_50');
+ if(player.wave>=5)awardTrophy('wave_5');
+ if(player.wave>=10)awardTrophy('wave_10');
+ if(player.score>=1000)awardTrophy('score_1000');
+}
+let enemies=[],shots=[],keys={},running=false,gameOver=false,paused=false,lastSpawn=0,spawnGap=1.5,yaw=0,pitch=0,mouseDown=false;
 const raycaster=new THREE.Raycaster(),center=new THREE.Vector2(0,0);
 
 let audioCtx=null,sfxEnabled=true;
@@ -67,8 +96,8 @@ function toast(s){$('toast')?.remove();const el=document.createElement('div');el
 function spawnWave(){for(let i=0;i<4+player.wave*2;i++)setTimeout(()=>{if(running&&!gameOver)makeEnemy();},i*380);lastSpawn=performance.now()/1000;spawnGap=Math.max(.48,1.35-player.wave*.035);toast('WAVE '+String(player.wave).padStart(2,'0'));sfx('wave');}
 function updateHud(){$('wave').textContent=String(player.wave).padStart(2,'0');$('score').textContent=String(player.score).padStart(4,'0');$('kills').textContent=player.kills;$('hptext').textContent=Math.max(0,Math.ceil(player.health));$('hpbar').style.width=Math.max(0,player.health)+'%';$('hpbar').style.background=player.health<30?'#ff805d':'#c5f36a';}
 function clearScene(){for(const e of enemies)scene.remove(e.group);for(const s of shots)scene.remove(s.mesh);enemies=[];shots=[];}
-function reset(){audioReady();clearScene();Object.assign(player,{health:100,score:0,kills:0,wave:1});camera.position.set(0,1.7,9);yaw=0;pitch=0;gameOver=false;paused=false;running=true;$('start').classList.add('hidden');$('over').classList.add('hidden');$('pause').classList.add('hidden');updateHud();spawnWave();renderer.domElement.requestPointerLock?.();}
-function shoot(){if(!running||paused||gameOver)return;raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(enemies.flatMap(e=>e.group.children),false);if(hits.length){const target=enemies.find(e=>e.group.children.includes(hits[0].object));if(target){target.hp--;if(target.hp<=0){sfx('kill');scene.remove(target.group);enemies=enemies.filter(e=>e!==target);player.kills++;player.score+=100*player.wave;updateHud();}else{sfx('hit');}}}sfx('shot');const flash=new THREE.Mesh(new THREE.SphereGeometry(.06,5,4),new THREE.MeshBasicMaterial({color:0xffe9a3}));flash.position.copy(camera.position).add(new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion));scene.add(flash);shots.push({mesh:flash,life:.05});}
+function reset(){audioReady();awardTrophy('first_run');clearScene();Object.assign(player,{health:100,score:0,kills:0,wave:1});camera.position.set(0,1.7,9);yaw=0;pitch=0;gameOver=false;paused=false;running=true;$('start').classList.add('hidden');$('over').classList.add('hidden');$('pause').classList.add('hidden');updateHud();spawnWave();renderer.domElement.requestPointerLock?.();}
+function shoot(){if(!running||paused||gameOver)return;raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(enemies.flatMap(e=>e.group.children),false);if(hits.length){const target=enemies.find(e=>e.group.children.includes(hits[0].object));if(target){target.hp--;if(target.hp<=0){sfx('kill');scene.remove(target.group);enemies=enemies.filter(e=>e!==target);player.kills++;player.score+=100*player.wave;updateHud();checkTrophies();}else{sfx('hit');}}}sfx('shot');const flash=new THREE.Mesh(new THREE.SphereGeometry(.06,5,4),new THREE.MeshBasicMaterial({color:0xffe9a3}));flash.position.copy(camera.position).add(new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion));scene.add(flash);shots.push({mesh:flash,life:.05});}
 function damage(n){player.health-=n;sfx('hurt');updateHud();if(player.health<=0){player.health=0;gameOver=true;running=false;sfx('death');document.exitPointerLock?.();$('finalStats').textContent='You reached wave '+player.wave+', scored '+player.score+' and eliminated '+player.kills+' hostiles.';$('over').classList.remove('hidden');}}
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'&&running&&!gameOver&&!document.pointerLockElement){paused=true;$('pause').classList.remove('hidden');}});document.addEventListener('keyup',e=>keys[e.code]=false);
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement&&running&&!paused){yaw-=e.movementX*.0022;pitch=Math.max(-1.35,Math.min(1.35,pitch-e.movementY*.0022));camera.rotation.set(pitch,yaw,0,'YXZ');}});
@@ -80,7 +109,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.04,(t-(loop.last
 if(mouseDown&&document.pointerLockElement===renderer.domElement&&t-(loop.shot||0)>180){shoot();loop.shot=t;}
 for(const e of enemies){const dx=camera.position.x-e.group.position.x,dz=camera.position.z-e.group.position.z,d=Math.hypot(dx,dz);if(d>1.55){e.group.position.x+=dx/d*e.speed*dt;e.group.position.z+=dz/d*e.speed*dt;e.group.rotation.y=Math.atan2(dx,dz);}else if(t/1000-e.attack>.8){damage(7);e.attack=t/1000;}}
 for(let i=shots.length-1;i>=0;i--){shots[i].life-=dt;if(shots[i].life<=0){scene.remove(shots[i].mesh);shots.splice(i,1);}}
-if(enemies.length===0&&t/1000-lastSpawn>spawnGap){player.wave++;updateHud();spawnWave();}}
+if(enemies.length===0&&t/1000-lastSpawn>spawnGap){player.wave++;updateHud();checkTrophies();spawnWave();}}
 renderer.render(scene,camera);}requestAnimationFrame(loop);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 </script></body></html>
