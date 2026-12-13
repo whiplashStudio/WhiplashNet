@@ -159,12 +159,66 @@ as $$
 declare v_user_id uuid:=auth.uid(); v_expiry timestamptz; v_cancelled timestamptz;
 begin
  if v_user_id is null then raise exception 'Sign in to manage your Whiplash plan.' using errcode='28000'; end if;
- update public.profiles set plan_tier='free',plan_source='free',plan_cancelled_at=now(),
- plan_expires_at=now(),updated_at=now() where id=v_user_id
- returning plan_expires_at,plan_cancelled_at into v_expiry,v_cancelled;
+ update public.profiles p set plan_tier='free',plan_source='free',plan_cancelled_at=now(),
+ plan_expires_at=now(),updated_at=now() where p.id=v_user_id
+ returning p.plan_expires_at,p.plan_cancelled_at into v_expiry,v_cancelled;
  if not found then raise exception 'Your player profile could not be found.' using errcode='P0002'; end if;
  return query select 'free'::text,v_expiry,v_cancelled;
 end; $$;
+
+-- Keep SECURITY DEFINER implementations outside PostgREST's exposed public schema.
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
+
+alter function public.issue_whiplash_silver_code() set schema private;
+alter function public.redeem_whiplash_silver_code(text) set schema private;
+alter function public.generate_whiplash_bronze_gift_code() set schema private;
+alter function public.redeem_whiplash_bronze_gift_code(text) set schema private;
+alter function public.redeem_whiplash_plan_code(text) set schema private;
+alter function public.cancel_whiplash_plan() set schema private;
+
+revoke all on function private.issue_whiplash_silver_code() from public, anon;
+revoke all on function private.redeem_whiplash_silver_code(text) from public, anon;
+revoke all on function private.generate_whiplash_bronze_gift_code() from public, anon;
+revoke all on function private.redeem_whiplash_bronze_gift_code(text) from public, anon;
+revoke all on function private.redeem_whiplash_plan_code(text) from public, anon;
+revoke all on function private.cancel_whiplash_plan() from public, anon;
+grant execute on function private.issue_whiplash_silver_code() to authenticated;
+grant execute on function private.redeem_whiplash_silver_code(text) to authenticated;
+grant execute on function private.generate_whiplash_bronze_gift_code() to authenticated;
+grant execute on function private.redeem_whiplash_bronze_gift_code(text) to authenticated;
+grant execute on function private.redeem_whiplash_plan_code(text) to authenticated;
+grant execute on function private.cancel_whiplash_plan() to authenticated;
+
+create or replace function public.issue_whiplash_silver_code()
+returns text language sql security invoker
+set search_path=public,private,extensions,pg_temp
+as $$ select private.issue_whiplash_silver_code(); $$;
+create or replace function public.redeem_whiplash_silver_code(p_code text)
+returns table(plan_tier text,expires_at timestamptz)
+language sql security invoker
+set search_path=public,private,extensions,pg_temp
+as $$ select * from private.redeem_whiplash_silver_code(p_code); $$;
+create or replace function public.generate_whiplash_bronze_gift_code()
+returns text language sql security invoker
+set search_path=public,private,extensions,pg_temp
+as $$ select private.generate_whiplash_bronze_gift_code(); $$;
+create or replace function public.redeem_whiplash_bronze_gift_code(p_code text)
+returns table(plan_tier text,expires_at timestamptz)
+language sql security invoker
+set search_path=public,private,extensions,pg_temp
+as $$ select * from private.redeem_whiplash_bronze_gift_code(p_code); $$;
+create or replace function public.redeem_whiplash_plan_code(p_code text)
+returns table(plan_tier text,discount_percent integer,online_play boolean,expires_at timestamptz)
+language sql security invoker
+set search_path=public,private,extensions,pg_temp
+as $$ select * from private.redeem_whiplash_plan_code(p_code); $$;
+create or replace function public.cancel_whiplash_plan()
+returns table(plan_tier text,plan_expires_at timestamptz,plan_cancelled_at timestamptz)
+language sql security invoker
+set search_path=public,private,pg_temp
+as $$ select * from private.cancel_whiplash_plan(); $$;
 
 revoke all on function public.issue_whiplash_silver_code() from public, anon;
 revoke all on function public.redeem_whiplash_silver_code(text) from public, anon;
