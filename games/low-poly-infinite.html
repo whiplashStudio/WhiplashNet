@@ -32,9 +32,16 @@ async function refresh(){
  if(profileError)throw profileError;
  const silverActive=profile?.plan_tier==='silver'&&profile.plan_expires_at&&new Date(profile.plan_expires_at).getTime()>Date.now()&&!profile.plan_cancelled_at;
  const hasGame=!!data;
- owned.classList.toggle('show',hasGame);play.classList.toggle('show',hasGame);refund.style.display=hasGame?'block':'none';buy.style.display=hasGame?'none':'block';buy.disabled=false;buy.textContent=silverActive?'CLAIM FREE WITH SILVER ↗':'PURCHASE — FREE ↗';
- status.textContent=hasGame?'Owned by your Whiplash Player ID.':silverActive?'Included with your active Silver membership. Claim it free to add it to your library.':'This game is free during its launch offer. Claim it to add it to your library.';
- return hasGame;
+ const hasAccess=hasGame||!!silverActive;
+ owned.classList.toggle('show',hasAccess);
+ owned.textContent=hasGame?'✓ IN YOUR LIBRARY — THIS GAME IS YOURS.':'✓ INCLUDED WITH ACTIVE SILVER — ACCESS WHILE MEMBERSHIP IS ACTIVE.';
+ play.classList.toggle('show',hasAccess);
+ refund.style.display=hasGame?'block':'none';
+ buy.style.display=hasAccess?'none':'block';
+ buy.disabled=false;
+ buy.textContent='PURCHASE — FREE ↗';
+ status.textContent=hasGame?'Owned by your Whiplash Player ID.':silverActive?'Your active Silver membership includes this game at no extra cost. Access ends if Silver expires or is cancelled.':'This game is free during its launch offer. Claim it to add it to your library.';
+ return hasAccess;
 }
 async function claimFreeGame(){
  if(buy.disabled)return;
