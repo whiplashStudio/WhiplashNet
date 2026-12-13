@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='whiplash-low-poly-offline-v7';
+const CACHE='whiplash-low-poly-offline-v8';
 const CORE=[
  '/WhiplashNet/',
  '/WhiplashNet/trophies.html',
