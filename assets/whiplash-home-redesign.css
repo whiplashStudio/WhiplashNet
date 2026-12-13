@@ -1,0 +1,66 @@
+/* Whiplash Studios homepage refresh — teaser content and reveal interaction intentionally preserved. */
+#home{position:relative}
+#home .hero{position:relative;isolation:isolate;min-height:620px;padding:82px 0 86px;gap:clamp(28px,5vw,72px)}
+#home .hero:before{content:"";position:absolute;z-index:-1;inset:20px -5vw 34px;border-radius:30px;background:radial-gradient(ellipse at 80% 42%,#80c9ff30,transparent 36%),radial-gradient(ellipse at 15% 85%,#0878d10c,transparent 45%),linear-gradient(115deg,#f8fbff,#edf5fc 60%,#e6f2fc);border:1px solid #dce9f5}
+#home .hero>div:first-child{padding:clamp(0px,2vw,24px)}
+#home .hero .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #c5dced;border-radius:999px;background:#ffffffb8;font-size:9px;letter-spacing:1.5px}
+#home .hero .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#1596e8;box-shadow:0 0 0 4px #1596e81a}
+#home .hero h1{font-size:clamp(54px,7.2vw,96px);line-height:.91;letter-spacing:-.075em;margin:26px 0 22px;color:#101d30;text-wrap:balance}
+#home .hero h1 span{color:#0878d1!important}
+#home .hero p{font-size:clamp(14px,1.3vw,17px);line-height:1.8;max-width:490px;color:#52647a!important}
+#home .hero-cta{gap:12px;margin-top:30px;flex-wrap:wrap}
+#home .hero-cta .btn{padding:14px 23px!important}
+#home .visual{height:440px;border-radius:24px!important;box-shadow:0 28px 65px #103f6b38,0 5px 14px #103f6b18;transform:perspective(1000px) rotateY(-4deg) rotateX(1deg);transition:transform .35s}
+#home .visual:hover{transform:perspective(1000px) rotateY(0) translateY(-4px)}
+#home .visual:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff45;border-radius:15px;pointer-events:none}
+#home .sun{width:190px;height:190px;top:50px;background:radial-gradient(circle,#e9f8ff22,transparent 65%);box-shadow:0 0 0 25px #d9f1ff12,0 0 0 55px #d9f1ff09!important}
+#home .building{height:205px;filter:drop-shadow(0 -8px 25px #8bd4ff22)}
+#home .ticker{margin:0 calc(clamp(20px,5vw,76px)*-1);padding:17px clamp(20px,5vw,76px);background:#fff!important;border-block:1px solid #dce5ef!important;letter-spacing:1.7px}
+#home .ticker span{font-size:15px}
+#home .jupiter-teaser{margin:42px 0 4px;padding:clamp(25px,4vw,44px);min-height:250px;border-radius:22px!important;border:1px solid #bfd7eb!important;background:radial-gradient(ellipse at 82% 48%,#7fc8ff3b,transparent 38%),linear-gradient(115deg,#10243c,#153c60 70%,#10243c)!important;box-shadow:0 22px 48px #123d631f;isolation:isolate}
+#home .jupiter-teaser:before{background:repeating-linear-gradient(0deg,transparent 0 31px,#d8f1ff0a 32px 33px),linear-gradient(90deg,transparent,#ffffff08)!important}
+#home .jupiter-copy .eyebrow{color:#9bd9ff!important;font-size:9px}
+#home .jupiter-copy h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;color:#f4f9ff!important;margin:15px 0 12px}
+#home .jupiter-copy p{font-size:14px;line-height:1.8;color:#c2d5e7!important}
+#home .jupiter-stamp{border-color:#5b91ba!important;color:#b7e4ff!important;background:#ffffff0a!important;border-radius:999px;padding:9px 13px;margin:18px 8px 0 0;font-family:var(--mono);font-size:9px;letter-spacing:1.2px}
+#home button.jupiter-stamp{cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+#home button.jupiter-stamp:hover{background:#d7f1ff!important;color:#12324d!important;border-color:#d7f1ff!important;transform:translateY(-2px)}
+#home .jupiter-art{max-width:310px;filter:drop-shadow(0 0 32px #79caff35)}
+#home .jupiter-art .planet-line,#home .jupiter-art .fine-line,#home .jupiter-art .storm-line{stroke:#a8dcff!important}
+#home .jupiter-art .storm-line{fill:#a8dcff14!important}
+#home .jupiter-art .planet-dot{fill:#b8e4ff!important}
+#home .section{padding:86px 0}
+#home .section-head{gap:24px;margin-bottom:32px}
+#home .section h2{font-size:clamp(34px,4.5vw,54px);letter-spacing:-.06em;color:#132238}
+#home .section-head p{max-width:390px;color:#607087;font-size:14px;line-height:1.75}
+#home .cards{gap:18px}
+#home .card{min-height:255px;padding:29px!important;border-radius:18px!important;background:linear-gradient(150deg,#fff,#f7faff)!important;border:1px solid #dce5ef!important;box-shadow:0 8px 26px #163b6009;transition:transform .22s,box-shadow .22s,border-color .22s}
+#home .card:hover{transform:translateY(-6px)!important;border-color:#9bc8e9!important;box-shadow:0 20px 38px #163b6019!important}
+#home .card .number{font-size:10px;letter-spacing:1.2px}
+#home .card h3{font-size:25px;letter-spacing:-.04em;margin:38px 0 10px;color:#15253b}
+#home .card p{font-size:14px;line-height:1.75;color:#65748a}
+#home .card .tag{margin-top:8px}
+#home .blueprint{padding:clamp(26px,4vw,44px);border-radius:22px!important;background:linear-gradient(125deg,#10253d,#163d60)!important;border:1px solid #2b5679!important;box-shadow:0 20px 44px #123d631c}
+#home .blueprint .eyebrow{color:#91d4ff!important}
+#home .blueprint h3{font-size:clamp(28px,3.5vw,42px);line-height:1.08;letter-spacing:-.055em;color:#f4f9ff}
+#home .blueprint p{color:#c0d3e4;font-size:14px;line-height:1.85}
+#home .spec{background:#ffffff0a!important;border-color:#ffffff24!important;border-radius:12px!important;padding:18px}
+#home .spec b{color:#9bd9ff!important}
+#home .spec span{color:#d0dfed!important}
+@media(max-width:760px){
+ #home .hero{padding:42px 0 52px;gap:24px}
+ #home .hero:before{inset:8px -12px 22px;border-radius:20px}
+ #home .hero>div:first-child{padding:4px}
+ #home .hero h1{font-size:clamp(49px,13vw,76px);letter-spacing:-.07em}
+ #home .visual{height:290px;transform:none;border-radius:17px!important}
+ #home .ticker{margin:0 -20px;padding:15px 20px}
+ #home .jupiter-teaser{margin-top:28px;padding:24px;border-radius:17px!important}
+ #home .jupiter-art{width:150px;grid-row:1;justify-self:start;margin-bottom:0}
+ #home .section{padding:60px 0}
+ #home .section-head{display:block}
+ #home .section-head p{margin-top:14px}
+ #home .card{min-height:0}
+ #home .card h3{margin-top:24px}
+ #home .blueprint{border-radius:17px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .visual,#home .card{transition:none}#home .visual:hover,#home .card:hover{transform:none!important}}
