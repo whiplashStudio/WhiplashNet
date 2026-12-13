@@ -37,9 +37,9 @@ const TROPHY_DEFS=[
 function trophyStore(){try{return JSON.parse(localStorage.getItem('whiplash.trophies.v1')||'{}')}catch{return {}}}
 
 const trophySupabase=window.supabase?.createClient('https://nwwrmrirecrbgqsvxmtv.supabase.co','sb_publishable_OyhoamHKxJRj46ACvGov8g_LH2-pvQ_');
-let trophySyncBusy=false;
+let trophySyncBusy=false,trophySyncAgain=false;
 async function syncTrophiesWithAccount(){
- if(!trophySupabase||trophySyncBusy)return;
+ if(!trophySupabase)return;if(trophySyncBusy){trophySyncAgain=true;return;}
  trophySyncBusy=true;
  try{
   const {data:{session}}=await trophySupabase.auth.getSession();
@@ -69,7 +69,7 @@ async function syncTrophiesWithAccount(){
   }
   console.info('Whiplash trophies synced:',session.user.id);
  }catch(error){console.warn('Trophy cloud sync unavailable:',error.message||error);}
- finally{trophySyncBusy=false;}
+ finally{trophySyncBusy=false;if(trophySyncAgain){trophySyncAgain=false;setTimeout(syncTrophiesWithAccount,120);}}
 }
 if(trophySupabase){
  trophySupabase.auth.getSession().then(()=>syncTrophiesWithAccount()).catch(()=>{});
