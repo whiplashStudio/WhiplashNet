@@ -81,3 +81,9 @@
 .reduce-motion *,html.reduce-motion *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 footer a{color:#52647a;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.limited-price-note{align-items:flex-start;flex-direction:column}.limited-price-note .btn{margin-left:0}.preferences-card{padding:18px}}
+
+
+/* Keyboard navigation and accessible focus states */
+.skip-link{position:fixed;z-index:1000;left:16px;top:12px;transform:translateY(-160%);padding:12px 16px;background:#0878d1;color:#fff;border-radius:9px;font-weight:700;box-shadow:0 6px 20px #102b4533}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:3px solid #0878d1!important;outline-offset:3px!important}
