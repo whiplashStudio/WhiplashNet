@@ -1,0 +1,19 @@
+{
+  "name": "LOW POLY: INFINITE — Whiplash Studios",
+  "short_name": "LOW POLY",
+  "description": "An endless-wave browser arena shooter. Install and play offline.",
+  "start_url": "/WhiplashNet/play/low-poly-infinite.html",
+  "scope": "/WhiplashNet/",
+  "display": "standalone",
+  "background_color": "#11150f",
+  "theme_color": "#11150f",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "/WhiplashNet/assets/whiplash-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
