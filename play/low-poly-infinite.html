@@ -138,7 +138,7 @@ $('fireBtn').addEventListener('pointerup',stopFire);$('fireBtn').addEventListene
 
 const raycaster=new THREE.Raycaster(),center=new THREE.Vector2(0,0);
 
-let audioCtx=null,sfxEnabled=true;
+let audioCtx=null,sfxEnabled=localStorage.getItem('wiplash_game_sfx')!=='0';
 function audioReady(){if(!sfxEnabled)return null;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return audioCtx;}
 function unlockAudio(){if(!sfxEnabled)return;const c=audioReady();if(c&&c.state==='running')sfx('wave');}
 document.addEventListener('pointerdown',unlockAudio,{once:true});document.addEventListener('keydown',unlockAudio,{once:true});
@@ -146,7 +146,7 @@ function tone(freq,duration=.08,type='square',volume=.035,slide=0){const c=audio
 function noise(duration=.09,volume=.025,filter=900){const c=audioReady();if(!c)return;const n=Math.floor(c.sampleRate*duration),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=filter;g.gain.value=volume;s.connect(f);f.connect(g);g.connect(c.destination);s.start();}
 function sfx(name){if(!sfxEnabled)return;if(name==='shot'){tone(180,.07,'sawtooth',.045,-115);noise(.045,.025,1500);}else if(name==='hit'){tone(420,.055,'triangle',.025,-180);}else if(name==='kill'){tone(620,.12,'square',.03,260);tone(930,.1,'sine',.018,160);}else if(name==='hurt'){tone(105,.22,'sawtooth',.06,-55);noise(.14,.035,400);}else if(name==='wave'){tone(330,.18,'triangle',.03,220);setTimeout(()=>tone(520,.2,'triangle',.03,210),110);}else if(name==='death'){tone(220,.5,'sawtooth',.05,-170);}}
 document.getElementById('trophyLink').addEventListener('click',()=>{location.href='/WhiplashNet/trophies.html?game=low-poly-infinite-shooter';});
-document.getElementById('soundToggle').addEventListener('click',()=>{sfxEnabled=!sfxEnabled;document.getElementById('soundToggle').textContent=sfxEnabled?'SFX ON':'SFX OFF';if(sfxEnabled){audioReady();sfx('wave');}});
+document.getElementById('soundToggle').textContent=sfxEnabled?'SFX ON':'SFX OFF';document.getElementById('soundToggle').addEventListener('click',()=>{sfxEnabled=!sfxEnabled;localStorage.setItem('wiplash_game_sfx',sfxEnabled?'1':'0');document.getElementById('soundToggle').textContent=sfxEnabled?'SFX ON':'SFX OFF';if(sfxEnabled){audioReady();sfx('wave');}});
 document.getElementById('versionSelect').addEventListener('change',e=>{if(e.target.value)location.href=e.target.value;});
 
 function makeEnemy(){
