@@ -5,7 +5,7 @@
 
   function calculate(basePrice){
     const base = Math.max(0, Number(basePrice) || 0);
-    const discount = bronzeActive && base > 0 ? Math.round(base * 10) / 100 : 0;
+    const discount = bronzeActive && base > 0 ? Math.round(base * 0.10 * 100) / 100 : 0;
     return {basePrice:base, discountPercent:bronzeActive && base > 0 ? 10 : 0, discountAmount:discount, finalPrice:Math.max(0,Math.round((base-discount)*100)/100), applied:discount>0};
   }
 
