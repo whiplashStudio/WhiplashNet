@@ -60,7 +60,7 @@ footer{max-width:1240px;margin:auto;padding:32px clamp(20px,5vw,76px);display:fl
 @media(max-width:760px){.game-store-card{grid-template-columns:1fr}.game-store-art{min-height:200px}}
 </style>
 <link rel="stylesheet" href="/WhiplashNet/assets/whiplash-console-ui.css?v=1">
-<link rel="stylesheet" href="/WhiplashNet/assets/whiplash-home-redesign.css?v=1"></head>
+<link rel="stylesheet" href="/WhiplashNet/assets/whiplash-home-redesign.css?v=1"><link rel="stylesheet" href="/WhiplashNet/assets/site-trust.css?v=1"></head>
 <body><a class="skip-link" href="#main-content">Skip to content</a><div class="grain"></div>
 <header><a class="brand" href="#" onclick="showView('home');return false"><span class="brandmark">W</span><span>WIPLASH STUDIOS<small>INDEPENDENT GAME STUDIO</small></span></a>
 <nav class="nav"><button class="active" data-view="home">Home</button><button data-view="games">Games</button><button data-view="library">Your library</button><button data-view="announcements">Announcements</button><button data-view="profile">Profiles</button><button onclick="location.href='/WhiplashNet/trophies.html'">Trophies</button><button data-view="settings">Settings</button></nav>
@@ -284,4 +284,4 @@ sb.auth.onAuthStateChange(()=>{setTimeout(refreshAccount,0);});
 (async()=>{const authParams=new URLSearchParams(location.search);if(authParams.get('signin')==='1')openAuth('signin');else if(authParams.get('signup')==='1')openAuth('signup');const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;await refreshAccount();const pathMatch=location.pathname.match(/^\/u\/([^/]+)\/?$/i);const requested=new URLSearchParams(location.search).get('u')||(pathMatch?safeDecodeURIComponent(pathMatch[1]):null);if(requested){showView('profile');await renderProfile();}})();
 window.showView=showView;window.openAuth=openAuth;window.closeAuth=closeAuth;window.signOut=signOut;window.renderProfile=renderProfile;window.showWhipchaCaptcha=showWhipchaCaptcha;initWhipcha();
 </script>
-</body></html>
+<script src="/WhiplashNet/assets/site-trust.js?v=1" defer></script></body></html>
