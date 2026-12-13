@@ -81,3 +81,10 @@ The initial Bronze code batch contains ten unique single-use codes. Keep the pla
 ## LOW POLY: INFINITE online duos
 
 Build 1.3.0 supports two-player room-code matches. Both players must sign in to WhiplashNet and have active Bronze membership. Room presence and broadcast channels are private and guarded by `realtime.messages` RLS policies that check `profiles.plan_tier` and `profiles.plan_expires_at`. The game uses each account's Whiplash username as its fixed match identity; no in-game nickname field exists. Co-op shares wave progression and enemy health, while versus tracks each player's kills. Realtime project settings must have **Allow public access disabled** so private-channel authorization is enforced.
+
+
+## Site-wide Jupiter event
+
+The Jupiter pulsar teaser can be activated from the **EVENT CONTROL** panel while signed in with Jacob's administrator account. The event is stored in the Supabase `site_events` table and is displayed as a cinematic, animated overlay across the main website, game details, the current game player, archived game builds, and supporting site pages. The administrator can edit the headline, subheading, transmission text and button label, preview the animation, activate it, or deactivate it. Visitors can dismiss the event for the current browser tab; a new event update can appear again. The pulsar, beam effects, stars and Jupiter are CSS-animated, so no large video download is required.
+
+The `site_events` table is protected by RLS. Public visitors can read active events; only Jacob's account can create or update them. The event is initially inactive until the administrator activates it.
