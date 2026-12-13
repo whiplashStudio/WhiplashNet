@@ -122,3 +122,9 @@ html.compact-ui .preferences-card{padding:13px;margin:9px 0}
 .plan-redeem{margin:22px 0}
 .plan-redeem p{color:var(--muted);line-height:1.7;font-size:13px;max-width:680px}
 @media(max-width:680px){.plan-grid{grid-template-columns:1fr}.plan-card ul{min-height:0}}
+
+.plan-status{font:11px var(--mono);color:var(--lime);line-height:1.6;margin:14px 0}
+.plan-expiry{font-size:13px;color:var(--muted);padding:12px 14px;background:#ffffff08;border:1px solid var(--line)}
+.bronze-discount-note{margin:14px 0 20px;padding:14px 16px;border:1px solid #a87942;background:#211b15;color:#f1e4d4;font:11px var(--mono);line-height:1.7}
+.bronze-discount-note strong{color:#e5b77d}
+@media(min-width:761px) and (max-width:1100px){header{grid-template-columns:1fr auto;gap:12px 18px}.nav{gap:10px 14px}.nav button{font-size:10px}}
