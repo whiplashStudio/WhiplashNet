@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='whiplash-low-poly-offline-v5';
+const CACHE='whiplash-low-poly-offline-v6';
 const CORE=[
  '/WhiplashNet/',
  '/WhiplashNet/trophies.html',
@@ -8,6 +8,7 @@ const CORE=[
  '/WhiplashNet/assets/whiplash-home-redesign.css',
  '/WhiplashNet/assets/whiplash-console-ui.css',
  '/WhiplashNet/play/low-poly-infinite.html',
+ '/WhiplashNet/play/versions/1.3.0.html',
  '/WhiplashNet/play/versions/1.2.0.html',
  '/WhiplashNet/games/low-poly-infinite.html',
  '/WhiplashNet/assets/site-trust.js?v=1',
