@@ -18,7 +18,7 @@ This repository contains the Whiplash website frontend and the current WhiplashN
 
 ## Supabase project
 
-- Project: **Wiplash Studios**
+- Project: **Whiplash Studios**
 - Region: **Europe (London)**
 - Project URL: https://nwwrmrirecrbgqsvxmtv.supabase.co
 - Frontend uses the Supabase publishable key embedded in `index.html`. This key is designed for public clients; never add a service-role or secret key to the website or a game build.
