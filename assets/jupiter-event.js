@@ -39,8 +39,8 @@ function init(client){
  const row={event_key:EVENT_KEY,is_active:active,title:$('whe-title').value.trim()||'A SIGNAL FROM JUPITER',subtitle:$('whe-subtitle').value.trim()||'Something is waking in the darkness.',message:$('whe-message').value.trim()||'An unknown pulsar has been detected beyond Jupiter. Stay tuned.',button_label:$('whe-button-label').value.trim()||'Continue exploring',updated_by:user.id,updated_at:new Date().toISOString()};
  const {data,error}=await client.from('site_events').upsert(row,{onConflict:'event_key'}).select().single();if(error){status.textContent='Could not save: '+error.message;return;}status.textContent=active?'Event is now LIVE across the site.':'Event deactivated.';sessionStorage.removeItem('whe-dismissed-'+EVENT_KEY);paint(data);}
  $('whe-activate').addEventListener('click',()=>save(true));$('whe-deactivate').addEventListener('click',()=>save(false));
- client.auth.getUser().then(({data})=>{isAdmin=data?.user?.id===ADMIN_ID;if(isAdmin)adminLaunch.hidden=false;});
- client.auth.onAuthStateChange((_event,session)=>{isAdmin=session?.user?.id===ADMIN_ID;adminLaunch.hidden=!isAdmin;if(!isAdmin)admin.hidden=true;});
+ client.auth.getUser().then(({data})=>{isAdmin=data?.user?.id===ADMIN_ID;if(isAdmin){adminLaunch.hidden=false;load();}});
+ client.auth.onAuthStateChange((_event,session)=>{isAdmin=session?.user?.id===ADMIN_ID;adminLaunch.hidden=!isAdmin;if(isAdmin)load();else admin.hidden=true;});
  load();setInterval(load,20000);
 }
 loadSupabase().then(()=>{const client=window.supabase.createClient(PROJECT_URL,PUBLIC_KEY);init(client);}).catch(err=>console.warn('Whiplash event system unavailable:',err));
