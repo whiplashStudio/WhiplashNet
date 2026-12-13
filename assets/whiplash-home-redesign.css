@@ -87,3 +87,25 @@ footer a{color:#52647a;text-decoration:underline;text-underline-offset:3px}
 .skip-link{position:fixed;z-index:1000;left:16px;top:12px;transform:translateY(-160%);padding:12px 16px;background:#0878d1;color:#fff;border-radius:9px;font-weight:700;box-shadow:0 6px 20px #102b4533}
 .skip-link:focus{transform:translateY(0)}
 :focus-visible{outline:3px solid #0878d1!important;outline-offset:3px!important}
+
+
+/* Expanded user-controlled display preferences */
+html[data-accent="blue"]{--lime:#73c7ff;--orange:#ffb46e}
+html[data-accent="violet"]{--lime:#c6a0ff;--orange:#ff9bba}
+html.theme-light{--bg:#f3f5ef;--panel:#ffffff;--panel2:#e8ede4;--line:#cbd3c5;--ink:#182018;--muted:#52604f}
+html.theme-light body{background:var(--bg);color:var(--ink)}
+html.theme-light header,html.theme-light .dashpanel,html.theme-light .side,html.theme-light .card,html.theme-light .preferences-card,html.theme-light .settings-card,html.theme-light .announcement-post,html.theme-light .announcement-composer{background:#fff;color:var(--ink)}
+html.theme-light .field input,html.theme-light .announcement-composer input,html.theme-light .announcement-composer textarea,html.theme-light .announcement-composer select{background:#f7f9f4;color:#182018}
+html.theme-light .blueprint{background:#fff}
+html.theme-light .hero p,html.theme-light .card p,html.theme-light .view-intro,html.theme-light .preference-note{color:#52604f}
+html.system-font{--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html.extra-text body{font-size:1.15em}
+html.reduce-transparency header,html.reduce-transparency .overlay,html.reduce-transparency .modal{backdrop-filter:none!important;opacity:1}
+html.reduce-motion *,html.reduce-motion *:before,html.reduce-motion *:after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+.preferences-card{border:1px solid var(--line);background:var(--panel);padding:22px;margin:16px 0}
+.preferences-card h3{margin:8px 0 15px;font-size:20px}
+.preferences-card .field select{display:block;width:100%;margin-top:8px;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.preferences-card .preference-toggle{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--ink);font-size:13px}
+.preferences-card .preference-note{font-size:11px;color:var(--muted);line-height:1.6}
+.preferences-card .preference-toggle input{accent-color:var(--lime);width:17px;height:17px}
+html.compact-ui .preferences-card{padding:13px;margin:9px 0}
