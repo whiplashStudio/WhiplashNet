@@ -207,9 +207,13 @@ const installGameButton=document.getElementById('installGameBtn');
 if(installGameButton)installGameButton.addEventListener('click',async()=>{
  if(whiplashInstallPrompt){whiplashInstallPrompt.prompt();await whiplashInstallPrompt.userChoice;whiplashInstallPrompt=null;return;}
  if(navigator.serviceWorker&&location.protocol==='https:'){
-  try{await navigator.serviceWorker.register('/WhiplashNet/sw.js',{scope:'/WhiplashNet/'});installGameButton.textContent='OFFLINE FILES CACHED · USE BROWSER INSTALL MENU';}
-  catch(e){installGameButton.textContent='INSTALL UNAVAILABLE · CHECK CONNECTION';}
- }else installGameButton.textContent='OPEN IN CHROME/EDGE AND USE INSTALL MENU';
+  try{
+   await navigator.serviceWorker.register('/WhiplashNet/sw.js',{scope:'/WhiplashNet/'});
+   await navigator.serviceWorker.ready;
+   installGameButton.textContent='OFFLINE FILES READY · USE INSTALL / ADD TO HOME SCREEN';
+   const note=document.getElementById('offlineInstallNote');if(note)note.textContent='Offline files are cached. Use your browser menu → Install app / Add to Home Screen.';
+  }catch(e){installGameButton.textContent='OFFLINE SETUP FAILED · CHECK CONNECTION';}
+ }else installGameButton.textContent='OPEN THIS PAGE IN A SUPPORTED BROWSER TO INSTALL';
 });
 if('serviceWorker' in navigator&&location.protocol==='https:'){
  window.addEventListener('load',()=>navigator.serviceWorker.register('/WhiplashNet/sw.js',{scope:'/WhiplashNet/'}).catch(e=>console.warn('Offline install unavailable',e)));
