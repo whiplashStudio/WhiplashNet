@@ -18,7 +18,7 @@ footer{max-width:1240px;margin:auto;padding:32px clamp(20px,5vw,76px);display:fl
 
 .profile-cover{height:210px;background:#30382b center/cover no-repeat;border:1px solid var(--line);position:relative;margin:-1px -1px 0}.profile-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17191699,transparent 65%)}.profile-identity{display:flex;align-items:end;gap:18px;padding:0 22px;margin-top:-48px;position:relative;z-index:1}.profile-avatar{width:104px;height:104px;border:4px solid var(--panel);background:#c5f36a center/cover no-repeat;display:grid;place-items:center;color:#171916;font-size:34px;font-weight:700;flex-shrink:0}.profile-name{padding-bottom:8px}.profile-name h2{font-size:28px;margin:5px 0}.profile-meta{color:var(--muted);font:11px var(--mono)}.profile-bio{padding:12px 22px;color:var(--muted);line-height:1.7;font-size:13px}.profile-stats{display:flex;gap:12px;padding:8px 22px 20px}.profile-stat{border:1px solid var(--line);padding:14px 18px;min-width:150px}.profile-stat b{display:block;color:var(--lime);font:25px var(--mono)}.profile-stat span{font:9px var(--mono);letter-spacing:1px;color:var(--muted)}.profile-collection{padding:18px 22px;border-top:1px solid var(--line)}.profile-collection h3{margin:0 0 12px;font-size:16px}.profile-collection p{color:var(--muted);font-size:12px;line-height:1.6}.upload-preview{display:flex;gap:14px;align-items:center;margin-top:8px}.upload-preview img{width:76px;height:54px;object-fit:cover;border:1px solid var(--line);background:#171916}.upload-preview.avatar-preview img{width:58px;height:58px;border-radius:50%}
 </style>
-</head>
+<link rel="stylesheet" href="/WhiplashNet/assets/jupiter-event.css?v=1"></head>
 <body><div class="grain"></div>
 <header><a class="brand" href="#" onclick="showView('home');return false"><span class="brandmark">W</span><span>WIPLASH STUDIOS<small>INDEPENDENT GAME STUDIO</small></span></a>
 <nav class="nav"><button class="active" data-view="home">Home</button><button data-view="games">Games</button><button data-view="library">Your library</button><button data-view="profile">Profiles</button><button data-view="settings">Settings</button></nav>
@@ -67,4 +67,4 @@ sb.auth.onAuthStateChange(()=>{setTimeout(refreshAccount,0);});
 (async()=>{const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;await refreshAccount();const pathMatch=location.pathname.match(/^\/u\/([^/]+)\/?$/i);const requested=new URLSearchParams(location.search).get('u')||(pathMatch?decodeURIComponent(pathMatch[1]):null);if(requested){showView('profile');await renderProfile();}})();
 window.showView=showView;window.openAuth=openAuth;window.closeAuth=closeAuth;window.signOut=signOut;window.renderProfile=renderProfile;
 </script>
-</body></html>
+<script src="/WhiplashNet/assets/jupiter-event.js?v=1" defer></script></body></html>
