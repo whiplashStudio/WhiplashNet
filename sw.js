@@ -1,15 +1,15 @@
 'use strict';
-const CACHE='whiplash-low-poly-offline-v1';
+const CACHE='whiplash-low-poly-offline-v2';
 const CORE=[
  '/WhiplashNet/play/low-poly-infinite.html',
  '/WhiplashNet/games/low-poly-infinite.html',
  '/WhiplashNet/assets/site-trust.js?v=1',
  '/WhiplashNet/assets/site-trust.css?v=1',
  '/WhiplashNet/manifest.webmanifest',
- '/WhiplashNet/assets/whiplash-app-icon.svg'
+ '/WhiplashNet/assets/whiplash-app-icon.svg',
+ '/WhiplashNet/assets/vendor/three.module.js'
 ];
 const REMOTE=[
- 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
 ];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
