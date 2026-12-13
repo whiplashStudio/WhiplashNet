@@ -355,8 +355,11 @@ async function redeemBronzePlan(){
  if(!code){planNotice='Enter your Bronze or gift code first.';renderPlans();return;}
  try{
   let data,error;
-  ({data,error}=await sb.rpc('redeem_whiplash_plan_code',{p_code:code}));
-  if(error){({data,error}=await sb.rpc('redeem_whiplash_bronze_gift_code',{p_code:code}));}
+  if(code.toUpperCase().startsWith('WBRG-')){
+   ({data,error}=await sb.rpc('redeem_whiplash_bronze_gift_code',{p_code:code}));
+  }else{
+   ({data,error}=await sb.rpc('redeem_whiplash_plan_code',{p_code:code}));
+  }
   if(error)throw error;
   const row=Array.isArray(data)?data[0]:data;
   planNotice='Bronze activated. Your membership expires '+planDate(row?.expires_at)+'.';
