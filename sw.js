@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='whiplash-low-poly-offline-v8';
+const CACHE='whiplash-low-poly-offline-v9';
 const CORE=[
  '/WhiplashNet/',
  '/WhiplashNet/trophies.html',
@@ -38,10 +38,23 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url);
  if(url.origin===self.location.origin&&url.pathname.startsWith('/WhiplashNet/')){
   event.respondWith((async()=>{
-   const cache=await caches.open(CACHE),cached=await cache.match(request,{ignoreSearch:true});
+   const cache=await caches.open(CACHE);
+   // HTML navigations are network-first so a newly published game build is not
+   // hidden behind an older offline copy. Fall back to cache only when offline.
+   if(request.mode==='navigate'){
+    try{
+     const response=await fetch(request,{cache:'no-store'});
+     if(response.ok)await cache.put(request,response.clone());
+     return response;
+    }catch(error){
+     return (await cache.match(request,{ignoreSearch:true}))||
+      (await cache.match('/WhiplashNet/play/low-poly-infinite.html'))||Response.error();
+    }
+   }
+   const cached=await cache.match(request,{ignoreSearch:true});
    if(cached)return cached;
    try{const response=await fetch(request);if(response.ok)cache.put(request,response.clone());return response;}
-   catch(error){if(request.mode==='navigate')return (await cache.match('/WhiplashNet/play/low-poly-infinite.html'))||Response.error();return Response.error();}
+   catch(error){return Response.error();}
   })());
  }else if(REMOTE.some(remote=>url.href===remote)){
   event.respondWith((async()=>{const cached=await caches.match(request.url);if(cached)return cached;return fetch(request);})());
