@@ -30,3 +30,22 @@ html.large-text body{font-size:1.08em}
 html.high-contrast{--muted:#d0d6c8;--line:#879078}
 html.high-contrast .preference-note,html.high-contrast .view-intro{color:#e0e5d9}
 @media(max-width:650px){.wiplash-trust-banner{left:0;right:0;bottom:0;padding:14px 16px}.wiplash-trust-actions{display:flex;margin-top:10px}.wiplash-trust-actions button,.wiplash-trust-actions a{flex:1;text-align:center}.profile-share{margin:14px 12px}}
+
+/* Compact Whiplash-styled privacy notice: deliberately not a full-width cookie strip */
+.wiplash-trust-banner{
+ left:auto;right:22px;bottom:22px;width:min(590px,calc(100vw - 44px));max-width:590px;
+ margin:0;padding:20px 22px;border:1px solid #64734a;border-left:3px solid var(--lime,#c5f36a);
+ background:#171916;color:#f1f0e8;box-shadow:0 18px 60px #000b;backdrop-filter:none;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;
+ font-family:var(--mono,'DM Mono',monospace);font-size:11px;line-height:1.6
+}
+.wiplash-trust-banner>div:first-child{max-width:none}
+.wiplash-trust-banner p{margin:7px 0 0;color:#a3a99b;font:12px/1.65 var(--sans,'Space Grotesk',sans-serif)}
+.wiplash-trust-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.wiplash-trust-actions a,.wiplash-trust-actions button{min-width:112px;text-align:center;padding:10px 12px;font:9px var(--mono,'DM Mono',monospace);letter-spacing:1px}
+.wiplash-trust-footer{font-family:var(--mono,'DM Mono',monospace);background:transparent}
+@media(max-width:650px){
+ .wiplash-trust-banner{left:12px;right:12px;bottom:12px;width:auto;max-width:none;padding:16px;display:block}
+ .wiplash-trust-actions{display:flex;flex-direction:row;margin-top:12px}
+ .wiplash-trust-actions button,.wiplash-trust-actions a{flex:1;min-width:0}
+}
