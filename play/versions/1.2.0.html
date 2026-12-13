@@ -1,11 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#11150f"><title>LOW POLY: INFINITE — Play</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#11150f"><link rel="manifest" href="/WhiplashNet/manifest.webmanifest"><title>LOW POLY: INFINITE — Play</title><style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#11150f;color:#f1f0e8;font-family:'Space Grotesk',sans-serif}canvas{display:block;width:100%;height:100%}#hud{position:fixed;inset:0;pointer-events:none;z-index:2}.top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between}.brand,.stat{font:10px 'DM Mono',monospace;letter-spacing:1.5px;text-shadow:0 2px 5px #000}.brand b{color:#c5f36a;font-size:13px}.stats{display:flex;gap:20px;text-align:right}.build-tools{position:absolute;right:0;top:65px;display:flex;gap:7px;align-items:center;pointer-events:auto}.build-tools label,.build-tools button{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#e4edcf;background:#172015d9;border:1px solid #82966b;padding:8px}.build-tools select{background:#172015;color:#c5f36a;border:0;font:9px 'DM Mono',monospace;max-width:125px}.build-tools button{cursor:pointer}.build-tools button:hover{border-color:#c5f36a;color:#c5f36a}.stats b{display:block;font:22px 'DM Mono',monospace;color:#c5f36a}.stats span{font:9px 'DM Mono',monospace;color:#d0d7c2}.health{position:absolute;bottom:22px;left:22px;width:210px}.health label{font:9px 'DM Mono',monospace}.bar{height:7px;background:#ffffff33;margin-top:7px}.bar i{display:block;height:100%;width:100%;background:#c5f36a}.cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}.cross:before,.cross:after{content:'';position:absolute;background:#f5ffd9;box-shadow:0 0 5px #c5f36a}.cross:before{width:2px;height:18px;left:8px}.cross:after{height:2px;width:18px;top:8px}.hint{position:absolute;bottom:23px;right:22px;font:9px 'DM Mono',monospace;color:#d0d7c2;text-align:right;line-height:1.8}.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0c100de8;z-index:5;padding:20px}.panel{width:min(500px,100%);border:1px solid #63754c;background:#1c231a;padding:34px;text-align:center;box-shadow:0 25px 90px #0009}.eyebrow{font:10px 'DM Mono',monospace;color:#c5f36a;letter-spacing:2px}.panel h1{font-size:clamp(35px,7vw,58px);line-height:.92;letter-spacing:-3px;margin:17px 0}.panel h1 span{color:#c5f36a}.panel p{color:#a3a99b;font-size:13px;line-height:1.7}.btn{display:inline-block;background:#c5f36a;color:#171916;border:0;padding:15px 22px;font:11px 'DM Mono',monospace;letter-spacing:1px;margin-top:15px;cursor:pointer}.secondary{display:block;color:#a3a99b;font:10px 'DM Mono',monospace;margin-top:20px;text-decoration:none}.hidden{display:none!important}</style><link rel="stylesheet" href="/WhiplashNet/assets/site-trust.css?v=1"></head><body>
 <div id="hud"><div class="top"><div class="brand"><b>W / S</b><br>LOW POLY: INFINITE</div><div class="stats"><div><b id="wave">01</b><span>WAVE</span></div><div><b id="score">0000</b><span>SCORE</span></div><div><b id="kills">0</b><span>KILLS</span></div><div class="build-tools"><label>BUILD <select id="versionSelect" aria-label="Select game version"><option value="/WhiplashNet/play/versions/1.2.0.html">1.2.0 · LATEST</option><option value="/WhiplashNet/play/versions/1.1.0.html">1.1.0 · ARENA REFORGED</option><option value="/WhiplashNet/play/versions/1.0.0.html">1.0.0 · CLASSIC</option></select></label><button id="trophyLink" type="button">TROPHIES</button><button id="soundToggle" type="button">SFX ON</button></div></div><div class="cross"></div><div class="health"><label>VITALS <span id="hptext">100</span>%</label><div class="bar"><i id="hpbar"></i></div></div><div class="hint">WASD MOVE · MOUSE AIM<br>CLICK FIRE · ESC PAUSE</div></div>
-<div class="overlay" id="start"><div class="panel"><div class="eyebrow">/// WHIPLASH STUDIOS PRESENTS · BUILD 1.2.0</div><h1>LOW POLY:<br><span>INFINITE</span></h1><p>Build 1.2.0 brings a rebuilt arena, chunkier armored sentinel models, glowing reactor details and reinforced sound effects. Choose any archived build from the selector at the top-right.</p><p><b>WASD</b> move · <b>Mouse</b> aim · <b>Left click</b> fire · <b>Esc</b> pause</p><button class="btn" id="startBtn">ENTER THE ARENA ↗</button><a class="secondary" href="/WhiplashNet/games/low-poly-infinite.html">← BACK TO GAME PAGE</a></div></div>
+<div class="overlay" id="start"><div class="panel"><div class="eyebrow">/// WHIPLASH STUDIOS PRESENTS · BUILD 1.2.0</div><h1>LOW POLY:<br><span>INFINITE</span></h1><p>Build 1.2.0 brings a rebuilt arena, chunkier armored sentinel models, glowing reactor details and reinforced sound effects. Choose any archived build from the selector at the top-right.</p><p><b>WASD</b> move · <b>Mouse</b> aim · <b>Left click</b> fire · <b>Esc</b> pause</p><button class="btn" id="installGameBtn" type="button">INSTALL FOR OFFLINE PLAY ↓</button><button class="btn" id="startBtn">ENTER THE ARENA ↗</button><a class="secondary" href="/WhiplashNet/games/low-poly-infinite.html">← BACK TO GAME PAGE</a></div></div>
 <div class="overlay hidden" id="over"><div class="panel"><div class="eyebrow">/// RUN TERMINATED</div><h1>YOU WERE<br><span>OVERRUN.</span></h1><p id="finalStats">Your run has ended.</p><button class="btn" id="restartBtn">RUN IT BACK ↗</button><a class="secondary" href="/WhiplashNet/games/low-poly-infinite.html">← GAME DETAILS</a></div></div>
 <div class="overlay hidden" id="pause"><div class="panel"><div class="eyebrow">/// PAUSED</div><h1>TAKE A<br><span>BREATHER.</span></h1><p>The arena is waiting.</p><button class="btn" id="resumeBtn">RESUME ↗</button><a class="secondary" href="/WhiplashNet/games/low-poly-infinite.html">← EXIT TO GAME PAGE</a></div></div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script type="module">
+import * as THREE from '/WhiplashNet/assets/vendor/three.module.js';
 const $=id=>document.getElementById(id),scene=new THREE.Scene();scene.background=new THREE.Color(0x9ba98b);scene.fog=new THREE.Fog(0x9ba98b,22,75);
 const camera=new THREE.PerspectiveCamera(74,innerWidth/innerHeight,.1,120);camera.position.set(0,1.7,9);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
@@ -34,6 +34,28 @@ const TROPHY_DEFS=[
  {id:'score_1000',name:'Four Digits',desc:'Earn 1,000 points in one run.',tier:'GOLD',icon:'★'}
 ];
 function trophyStore(){try{return JSON.parse(localStorage.getItem('whiplash.trophies.v1')||'{}')}catch{return {}}}
+const trophySupabase=window.supabase?.createClient('https://nwwrmrirecrbgqsvxmtv.supabase.co','sb_publishable_OyhoamHKxJRj46ACvGov8g_LH2-pvQ_');
+let trophySyncBusy=false,trophySyncAgain=false;
+async function syncTrophiesWithAccount(){
+ if(!trophySupabase)return;if(trophySyncBusy){trophySyncAgain=true;return;}trophySyncBusy=true;
+ try{
+  const {data:{session}}=await trophySupabase.auth.getSession();if(!session?.user)return;
+  const slugs=TROPHY_DEFS.map(t=>TROPHY_GAME+':'+t.id);
+  const [{data:catalog,error:catalogError},{data:owned,error:ownedError}]=await Promise.all([
+   trophySupabase.from('achievements').select('id,slug').in('slug',slugs),
+   trophySupabase.from('user_achievements').select('achievement_id,unlocked_at').eq('user_id',session.user.id)
+  ]);
+  if(catalogError)throw catalogError;if(ownedError)throw ownedError;
+  const bySlug=Object.fromEntries((catalog||[]).map(x=>[x.slug,x])),unlockedIds=new Set((owned||[]).map(x=>x.achievement_id));
+  const all=trophyStore();all[TROPHY_GAME]=all[TROPHY_GAME]||{};
+  for(const t of TROPHY_DEFS){const row=bySlug[TROPHY_GAME+':'+t.id];if(row&&unlockedIds.has(row.id)&&!all[TROPHY_GAME][t.id]){const remote=owned.find(x=>x.achievement_id===row.id);all[TROPHY_GAME][t.id]={unlockedAt:remote?.unlocked_at||new Date().toISOString(),synced:true};}}
+  localStorage.setItem('whiplash.trophies.v1',JSON.stringify(all));
+  const pending=TROPHY_DEFS.filter(t=>all[TROPHY_GAME][t.id]&&bySlug[TROPHY_GAME+':'+t.id]&&!unlockedIds.has(bySlug[TROPHY_GAME+':'+t.id].id));
+  if(pending.length){const rows=pending.map(t=>({user_id:session.user.id,achievement_id:bySlug[TROPHY_GAME+':'+t.id].id,unlocked_at:all[TROPHY_GAME][t.id].unlockedAt||new Date().toISOString()}));const {error}=await trophySupabase.from('user_achievements').insert(rows);if(error&&error.code!=='23505')throw error;}
+ }catch(error){console.warn('Trophy cloud sync unavailable:',error.message||error);}
+ finally{trophySyncBusy=false;if(trophySyncAgain){trophySyncAgain=false;setTimeout(syncTrophiesWithAccount,120);}}
+}
+if(trophySupabase){trophySupabase.auth.getSession().then(()=>syncTrophiesWithAccount()).catch(()=>{});trophySupabase.auth.onAuthStateChange(event=>{if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED')setTimeout(syncTrophiesWithAccount,0);});}
 let trophyToastQueue=[],trophyToastBusy=false;
 function showTrophyToast(def){
  trophyToastQueue.push(def);
@@ -64,6 +86,7 @@ function awardTrophy(id){
  all[TROPHY_GAME][id]={unlockedAt:new Date().toISOString()};
  try{localStorage.setItem('whiplash.trophies.v1',JSON.stringify(all));}catch(e){console.warn('Could not save trophy',e);}
  showTrophyToast(def);
+ syncTrophiesWithAccount();
 }
 function checkTrophies(){
  if(player.kills>=1)awardTrophy('first_kill');
@@ -136,4 +159,8 @@ for(let i=shots.length-1;i>=0;i--){shots[i].life-=dt;if(shots[i].life<=0){scene.
 if(enemies.length===0&&t/1000-lastSpawn>spawnGap){player.wave++;updateHud();spawnWave();}}
 renderer.render(scene,camera);}requestAnimationFrame(loop);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script><script>
+let whiplashInstallPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();whiplashInstallPrompt=e;});
+document.getElementById('installGameBtn')?.addEventListener('click',async()=>{if(whiplashInstallPrompt){whiplashInstallPrompt.prompt();await whiplashInstallPrompt.userChoice;whiplashInstallPrompt=null;return;}try{await navigator.serviceWorker.register('/WhiplashNet/sw.js',{scope:'/WhiplashNet/'});await navigator.serviceWorker.ready;document.getElementById('installGameBtn').textContent='OFFLINE FILES READY · USE INSTALL MENU';}catch(e){document.getElementById('installGameBtn').textContent='OFFLINE SETUP FAILED · CHECK CONNECTION';}});
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/WhiplashNet/sw.js',{scope:'/WhiplashNet/'}).catch(()=>{}));
 </script><script src="/WhiplashNet/assets/site-trust.js?v=1" defer></script></body></html>
