@@ -64,3 +64,20 @@
  #home .blueprint{border-radius:17px!important}
 }
 @media(prefers-reduced-motion:reduce){#home .visual,#home .card{transition:none}#home .visual:hover,#home .card:hover{transform:none!important}}
+
+
+/* Pricing transparency and account preferences */
+.limited-price-note{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 4px;padding:17px 20px;border:1px solid #b8d8ef;border-radius:15px;background:linear-gradient(105deg,#edf7ff,#fff);box-shadow:0 8px 22px #163b6009}
+.limited-price-note strong{color:#13263e;font-size:15px}.limited-price-note>span:not(.price-note-label){color:#607087;font-size:13px}
+.price-note-label{font:9px var(--mono);letter-spacing:1.2px;color:#0878d1;border:1px solid #b8d8ef;background:#fff;border-radius:999px;padding:7px 9px}
+.limited-price-note .btn{margin-left:auto}
+.preferences-card{border:1px solid #dce5ef;background:linear-gradient(145deg,#fff,#f7faff);border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 8px 24px #15223808}
+.preferences-card h3{margin:10px 0 18px;font-size:21px;color:#15253b}
+.preferences-card .field{display:block;color:#52647a;font:600 12px var(--sans);letter-spacing:0;text-transform:none;max-width:420px}
+.preferences-card select{display:block;width:100%;margin-top:8px;padding:12px 13px;border:1px solid #d5dde7;border-radius:9px;background:#f7f9fc;color:#17202d;font:14px var(--sans)}
+.preference-note{color:#65748a;font-size:12px;line-height:1.65;margin:9px 0 15px}
+.preference-toggle{display:flex;align-items:center;gap:10px;color:#25354a;font-size:13px;font-weight:600;margin:18px 0 0}
+.preference-saved{display:block;margin-top:12px;color:#0878d1;font:10px var(--mono)}
+.reduce-motion *,html.reduce-motion *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+footer a{color:#52647a;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.limited-price-note{align-items:flex-start;flex-direction:column}.limited-price-note .btn{margin-left:0}.preferences-card{padding:18px}}
