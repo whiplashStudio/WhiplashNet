@@ -61,3 +61,15 @@ The Supabase migration `announcements_polls_and_attachments` creates the announc
 - **Whiplash apps and games**: clients that can authenticate with WhiplashNet and use the shared player identity and permitted online services.
 
 The intended player experience is one WhiplashNet account and player identity across supported Whiplash experiences. Profiles, game entitlements, trophies, achievements and other supported game data belong to the platform rather than to a single website. Integrations must be described as available only once they are actually implemented and tested in that client.
+
+
+## Whiplash Plans
+
+WhiplashNet currently defines two membership tiers:
+
+- **Free**: default tier; essential platform access, profiles, libraries and trophy tracking. No online multiplayer entitlement.
+- **Bronze**: granted only by redeeming a unique one-time code while authenticated; includes the online-play entitlement and a 10% discount entitlement for eligible Whiplash purchases.
+
+There is no self-service checkout or paid upgrade path to Bronze. The database stores only a SHA-256 hash of each redemption code, assigns a redeemed code to one authenticated user, and rejects invalid, inactive or previously redeemed codes. The 10% benefit and online-play entitlement must still be checked by each supported game/service/checkout before granting the actual functionality or discount. A plan label alone does not implement multiplayer or modify prices.
+
+The initial Bronze code batch contains ten unique single-use codes. Keep the plaintext codes private until distributing them to intended recipients.
