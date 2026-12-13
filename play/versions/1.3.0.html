@@ -1,0 +1,245 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#11150f"><link rel="manifest" href="/WhiplashNet/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>LOW POLY: INFINITE — Play</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#11150f;color:#f1f0e8;font-family:'Space Grotesk',sans-serif}canvas{display:block;width:100%;height:100%}#hud{position:fixed;inset:0;pointer-events:none;z-index:2}.top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between}.brand,.stat{font:10px 'DM Mono',monospace;letter-spacing:1.5px;text-shadow:0 2px 5px #000}.brand b{color:#c5f36a;font-size:13px}.stats{display:flex;gap:20px;text-align:right}.build-tools{position:absolute;right:0;top:65px;display:flex;gap:7px;align-items:center;pointer-events:auto}.build-tools label,.build-tools button{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#e4edcf;background:#172015d9;border:1px solid #82966b;padding:8px}.build-tools select{background:#172015;color:#c5f36a;border:0;font:9px 'DM Mono',monospace;max-width:125px}.build-tools button{cursor:pointer}.build-tools button:hover{border-color:#c5f36a;color:#c5f36a}.stats b{display:block;font:22px 'DM Mono',monospace;color:#c5f36a}.stats span{font:9px 'DM Mono',monospace;color:#d0d7c2}.health{position:absolute;bottom:22px;left:22px;width:210px}.health label{font:9px 'DM Mono',monospace}.bar{height:7px;background:#ffffff33;margin-top:7px}.bar i{display:block;height:100%;width:100%;background:#c5f36a}.cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}.cross:before,.cross:after{content:'';position:absolute;background:#f5ffd9;box-shadow:0 0 5px #c5f36a}.cross:before{width:2px;height:18px;left:8px}.cross:after{height:2px;width:18px;top:8px}.hint{position:absolute;bottom:23px;right:22px;font:9px 'DM Mono',monospace;color:#d0d7c2;text-align:right;line-height:1.8}.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0c100de8;z-index:5;padding:20px}.panel{width:min(500px,100%);border:1px solid #63754c;background:#1c231a;padding:34px;text-align:center;box-shadow:0 25px 90px #0009}.eyebrow{font:10px 'DM Mono',monospace;color:#c5f36a;letter-spacing:2px}.panel h1{font-size:clamp(35px,7vw,58px);line-height:.92;letter-spacing:-3px;margin:17px 0}.panel h1 span{color:#c5f36a}.panel p{color:#a3a99b;font-size:13px;line-height:1.7}.btn{display:inline-block;background:#c5f36a;color:#171916;border:0;padding:15px 22px;font:11px 'DM Mono',monospace;letter-spacing:1px;margin-top:15px;cursor:pointer}.secondary{display:block;color:#a3a99b;font:10px 'DM Mono',monospace;margin-top:20px;text-decoration:none}.mobile-option{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;color:#d0d7c2;font:10px 'DM Mono',monospace;letter-spacing:.6px}.mobile-option input{width:18px;height:18px;accent-color:#c5f36a}.mobile-controls{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;touch-action:none}.mobile-controls.active{display:block}.stick-base{position:absolute;left:22px;bottom:30px;width:124px;height:124px;border:2px solid #c5f36a88;border-radius:50%;background:#11181066;pointer-events:auto;touch-action:none}.stick-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#c5f36acc;border:2px solid #efffc9;box-shadow:0 3px 15px #0008}.look-zone{position:absolute;right:0;top:18%;width:58%;height:58%;pointer-events:auto;touch-action:none}.fire-btn{position:absolute;right:25px;bottom:36px;width:88px;height:88px;border-radius:50%;border:2px solid #e5ffb2;background:#c5f36acc;color:#172015;font:12px 'DM Mono',monospace;font-weight:700;pointer-events:auto;touch-action:none;box-shadow:0 4px 20px #0008}.mobile-hint{position:absolute;left:50%;bottom:15px;transform:translateX(-50%);font:8px 'DM Mono',monospace;color:#d0d7c2;text-shadow:0 2px 5px #000;white-space:nowrap}@media(max-width:700px){.top{top:10px;left:10px;right:10px}.stats{gap:9px}.stats b{font-size:17px}.build-tools{top:48px}.health{bottom:12px;left:12px;width:130px}.hint{display:none}.panel{padding:24px 18px}}.hidden{display:none!important}.duo-lobby{margin:22px auto 0;padding:16px;border:1px solid #60734b;background:#121a12;text-align:left}.duo-lobby h2{font:11px 'DM Mono',monospace;color:#c5f36a;letter-spacing:1.4px;margin:0 0 10px}.duo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo-actions button,.duo-join button,.room-hud button{background:#263323;color:#e9f2dc;border:1px solid #63754c;padding:11px 9px;font:9px 'DM Mono',monospace;cursor:pointer}.duo-actions button:hover,.duo-join button:hover,.room-hud button:hover{border-color:#c5f36a;color:#c5f36a}.duo-join{display:flex;gap:8px;margin-top:9px}.duo-join input{min-width:0;flex:1;background:#0d130d;border:1px solid #536348;color:#f1f0e8;padding:10px;font:11px 'DM Mono',monospace;text-transform:uppercase}.duo-status{font:9px 'DM Mono',monospace;color:#b6c2a8;line-height:1.6;margin:12px 0 0}.duo-invite{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding:10px;background:#1b2719;font:10px 'DM Mono',monospace;color:#dce9cb}.room-hud{position:fixed;top:95px;left:18px;z-index:3;pointer-events:auto;background:#10170fe8;border:1px solid #82966b;padding:9px 12px;font:9px 'DM Mono',monospace;color:#dce9cb;max-width:min(340px,90vw)}.room-hud b{color:#c5f36a}.room-hud button{padding:5px 8px;margin-left:8px}@media(max-width:700px){.duo-actions{grid-template-columns:1fr}.room-hud{top:84px;left:8px}}</style><link rel="stylesheet" href="/WhiplashNet/assets/site-trust.css?v=1"></head><body>
+<div id="hud"><div class="top"><div class="brand"><b>W / S</b><br>LOW POLY: INFINITE</div><div class="stats"><div><b id="wave">01</b><span>WAVE</span></div><div><b id="score">0000</b><span>SCORE</span></div><div><b id="kills">0</b><span>KILLS</span></div><div class="build-tools"><label>BUILD <select id="versionSelect" aria-label="Select game version"><option value="/WhiplashNet/play/versions/1.3.0.html">1.3.0 · ONLINE DUOS</option><option value="/WhiplashNet/play/versions/1.2.0.html">1.2.0 · ARMORED SENTINELS</option><option value="/WhiplashNet/play/versions/1.1.0.html">1.1.0 · ARENA REFORGED</option><option value="/WhiplashNet/play/versions/1.0.0.html">1.0.0 · CLASSIC</option></select></label><button id="trophyLink" type="button">TROPHIES</button><button id="soundToggle" type="button">SFX ON</button></div></div></div><div class="room-hud hidden" id="roomHud"><span id="roomHudText"></span><button id="leaveRoomBtn" type="button">LEAVE</button></div><div class="cross"></div><div class="health"><label>VITALS <span id="hptext">100</span>%</label><div class="bar"><i id="hpbar"></i></div></div><div class="hint">WASD MOVE · MOUSE AIM<br>CLICK FIRE · ESC PAUSE</div></div>
+<div class="overlay" id="start"><div class="panel"><div class="eyebrow">/// WHIPLASH STUDIOS PRESENTS · BUILD 1.3.0</div><h1>LOW POLY:<br><span>INFINITE</span></h1><p>Build 1.3.0 adds Bronze-gated online duos: team up in co-op or compete in versus while fighting the sentinel waves. Your in-game name is your fixed Whiplash username.</p><p><b>WASD</b> move · <b>Mouse</b> aim · <b>Left click</b> fire · <b>Esc</b> pause</p><label class="mobile-option"><input id="mobileMode" type="checkbox"> ENABLE MOBILE TOUCH CONTROLS</label><button class="btn" id="startBtn">PLAY SOLO ↗</button><div class="duo-lobby"><h2>/// ONLINE DUOS — BRONZE REQUIRED</h2><div class="duo-actions"><button id="createCoopBtn" type="button">CREATE CO-OP ROOM</button><button id="createVersusBtn" type="button">CREATE VERSUS ROOM</button></div><div class="duo-join"><input id="roomCodeInput" maxlength="6" placeholder="6-CHARACTER ROOM CODE" aria-label="Room code"><button id="joinRoomBtn" type="button">JOIN ROOM ↗</button></div><p class="duo-status" id="networkStatus">Use your Whiplash username in every match. Bronze is required for online play.</p><div class="duo-invite hidden" id="roomInvite">ROOM CODE: <b id="roomCodeLabel"></b><button id="copyRoomCodeBtn" type="button">COPY</button></div></div><a class="secondary" href="/WhiplashNet/games/low-poly-infinite.html">← BACK TO GAME PAGE</a></div></div>
+<div class="mobile-controls" id="mobileControls"><div class="look-zone" id="lookZone"></div><div class="stick-base" id="stickBase"><div class="stick-knob" id="stickKnob"></div></div><button class="fire-btn" id="fireBtn" type="button">FIRE</button><div class="mobile-hint">LEFT STICK MOVE · DRAG RIGHT TO AIM</div></div>
+<div class="overlay hidden" id="over"><div class="panel"><div class="eyebrow">/// RUN TERMINATED</div><h1>YOU WERE<br><span>OVERRUN.</span></h1><p id="finalStats">Your run has ended.</p><button class="btn" id="restartBtn">RUN IT BACK ↗</button><a class="secondary" href="/WhiplashNet/games/low-poly-infinite.html">← GAME DETAILS</a></div></div>
+<div class="overlay hidden" id="pause"><div class="panel"><div class="eyebrow">/// PAUSED</div><h1>TAKE A<br><span>BREATHER.</span></h1><p>The arena is waiting.</p><button class="btn" id="resumeBtn">RESUME ↗</button><a class="secondary" href="/WhiplashNet/games/low-poly-infinite.html">← EXIT TO GAME PAGE</a></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script type="module">
+import * as THREE from '/WhiplashNet/assets/vendor/three.module.js';
+const $=id=>document.getElementById(id),scene=new THREE.Scene();scene.background=new THREE.Color(0x9ba98b);scene.fog=new THREE.Fog(0x9ba98b,22,75);
+const camera=new THREE.PerspectiveCamera(74,innerWidth/innerHeight,.1,120);camera.position.set(0,1.7,9);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe9f5d6,0x43533c,2.1));const sun=new THREE.DirectionalLight(0xffedc5,2.4);sun.position.set(-8,16,7);sun.castShadow=true;scene.add(sun);
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:1,flatShading:true}),floor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),mat(0x536447));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(100,60,0xa9c97a,0x71845c);grid.position.y=.012;scene.add(grid);
+for(let i=0;i<4;i++){const w=new THREE.Mesh(new THREE.BoxGeometry(i%2?60:1.2,5,i%2?1.2:60),mat(0x35442e));w.position.set(i===2?-30:i===3?30:0,2.5,i===0?-30:i===1?30:0);scene.add(w);}
+for(let i=0;i<32;i++){const h=1+Math.random()*4,m=new THREE.Mesh(new THREE.DodecahedronGeometry(.7+Math.random(),0),mat(i%3?0x66784e:0x87975d));m.position.set((Math.random()-.5)*48,h/2,(Math.random()-.5)*48);m.scale.y=h/1.5;m.castShadow=true;scene.add(m);}
+const stone=mat(0x414b38),edge=mat(0x91a86a),crystal=new THREE.MeshStandardMaterial({color:0xa5d86a,emissive:0x385d1d,emissiveIntensity:.8,flatShading:true});
+function addCover(x,z,w=3,d=2,h=1.7){const g=new THREE.Group(),base=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),stone),cap=new THREE.Mesh(new THREE.BoxGeometry(w+.18,.18,d+.18),edge);base.position.y=h/2;cap.position.y=h+.04;base.castShadow=cap.castShadow=true;base.receiveShadow=true;g.add(base,cap);g.position.set(x,0,z);scene.add(g);return g;}
+[[-9,-8,4,2,1.8],[8,-10,3,2,2.2],[-11,7,2.5,3,1.5],[10,8,4,2,1.8],[-2,-14,5,2,2],[3,13,4,2,1.6]].forEach(v=>addCover(...v));
+for(let i=0;i<8;i++){const a=i*Math.PI/4,x=Math.sin(a)*23,z=Math.cos(a)*23,tower=new THREE.Group(),shaft=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.2,5,5),stone),top=new THREE.Mesh(new THREE.ConeGeometry(1.25,1.2,5),edge),lamp=new THREE.Mesh(new THREE.OctahedronGeometry(.38),crystal);shaft.position.y=2.5;top.position.y=5.4;lamp.position.y=6.25;tower.add(shaft,top,lamp);tower.position.set(x,0,z);tower.traverse(o=>{if(o.isMesh)o.castShadow=true;});scene.add(tower);}
+for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.sin(a)*13,z=Math.cos(a)*13,ped=new THREE.Mesh(new THREE.CylinderGeometry(.6,.85,.55,6),stone),gem=new THREE.Mesh(new THREE.OctahedronGeometry(.72,0),crystal);ped.position.set(x,.28,z);gem.position.set(x,1.05,z);gem.rotation.set(.2,a,.35);ped.castShadow=gem.castShadow=true;scene.add(ped,gem);}
+const arenaRing=new THREE.Mesh(new THREE.TorusGeometry(15,.09,4,64),new THREE.MeshBasicMaterial({color:0x9bc86b}));arenaRing.rotation.x=Math.PI/2;arenaRing.position.y=.08;scene.add(arenaRing);
+
+const player={health:100,score:0,kills:0,wave:1};
+let multiplayerMode=null,roomCode='',roomHost=false,roomStarted=false,roomIdentity=null,roomChannel=null,roomEnemySeed=1,nextEnemyId=0,lastNetworkSend=0,lastPlanCheck=0,remotePlayers=new Map(),remoteKillCounts={},downed=false;
+// Whiplash trophy system — browser-local progress for this game.
+const TROPHY_GAME='low-poly-infinite-shooter';
+const TROPHY_DEFS=[
+ {id:'first_run',name:'Drop In',desc:'Start your first run.',tier:'BRONZE',icon:'▶'},
+ {id:'first_kill',name:'First Blood',desc:'Eliminate your first sentinel.',tier:'BRONZE',icon:'✦'},
+ {id:'kills_10',name:'Scrap Collector',desc:'Eliminate 10 sentinels in one run.',tier:'BRONZE',icon:'⚙'},
+ {id:'kills_50',name:'Exterminator',desc:'Eliminate 50 sentinels in one run.',tier:'SILVER',icon:'✹'},
+ {id:'wave_5',name:'Still Standing',desc:'Reach wave 5.',tier:'SILVER',icon:'◆'},
+ {id:'wave_10',name:'Unbreakable',desc:'Reach wave 10.',tier:'GOLD',icon:'⬟'},
+ {id:'score_1000',name:'Four Digits',desc:'Earn 1,000 points in one run.',tier:'GOLD',icon:'★'}
+];
+function trophyStore(){try{return JSON.parse(localStorage.getItem('whiplash.trophies.v1')||'{}')}catch{return {}}}
+
+const trophySupabase=window.supabase?.createClient('https://nwwrmrirecrbgqsvxmtv.supabase.co','sb_publishable_OyhoamHKxJRj46ACvGov8g_LH2-pvQ_');
+let trophySyncBusy=false,trophySyncAgain=false;
+async function syncTrophiesWithAccount(){
+ if(!trophySupabase)return;if(trophySyncBusy){trophySyncAgain=true;return;}
+ trophySyncBusy=true;
+ try{
+  const {data:{session}}=await trophySupabase.auth.getSession();
+  if(!session?.user)return;
+  const slugs=TROPHY_DEFS.map(t=>TROPHY_GAME+':'+t.id);
+  const [{data:catalog,error:catalogError},{data:owned,error:ownedError}]=await Promise.all([
+   trophySupabase.from('achievements').select('id,slug').in('slug',slugs),
+   trophySupabase.from('user_achievements').select('achievement_id,unlocked_at').eq('user_id',session.user.id)
+  ]);
+  if(catalogError)throw catalogError;if(ownedError)throw ownedError;
+  const bySlug=Object.fromEntries((catalog||[]).map(x=>[x.slug,x]));
+  const unlockedIds=new Set((owned||[]).map(x=>x.achievement_id));
+  const all=trophyStore();all[TROPHY_GAME]=all[TROPHY_GAME]||{};
+  for(const t of TROPHY_DEFS){
+   const row=bySlug[TROPHY_GAME+':'+t.id];
+   if(row&&unlockedIds.has(row.id)&&!all[TROPHY_GAME][t.id]){
+    const remote=owned.find(x=>x.achievement_id===row.id);
+    all[TROPHY_GAME][t.id]={unlockedAt:remote?.unlocked_at||new Date().toISOString(),synced:true};
+   }
+  }
+  localStorage.setItem('whiplash.trophies.v1',JSON.stringify(all));
+  const pending=TROPHY_DEFS.filter(t=>all[TROPHY_GAME][t.id]&&bySlug[TROPHY_GAME+':'+t.id]&&!unlockedIds.has(bySlug[TROPHY_GAME+':'+t.id]));
+  if(pending.length){
+   const rows=pending.map(t=>({user_id:session.user.id,achievement_id:bySlug[TROPHY_GAME+':'+t.id].id,unlocked_at:all[TROPHY_GAME][t.id].unlockedAt||new Date().toISOString()}));
+   const {error}=await trophySupabase.from('user_achievements').insert(rows);
+   if(error&&error.code!=='23505')throw error;
+  }
+  console.info('Whiplash trophies synced:',session.user.id);
+ }catch(error){console.warn('Trophy cloud sync unavailable:',error.message||error);}
+ finally{trophySyncBusy=false;if(trophySyncAgain){trophySyncAgain=false;setTimeout(syncTrophiesWithAccount,120);}}
+}
+if(trophySupabase){
+ trophySupabase.auth.getSession().then(()=>syncTrophiesWithAccount()).catch(()=>{});
+ trophySupabase.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED')setTimeout(syncTrophiesWithAccount,0);});
+}
+let trophyToastQueue=[],trophyToastBusy=false;
+function showTrophyToast(def){
+ trophyToastQueue.push(def);
+ if(trophyToastBusy)return;
+ const showNext=()=>{
+  const item=trophyToastQueue.shift();
+  if(!item){trophyToastBusy=false;return;}
+  trophyToastBusy=true;
+  const el=document.createElement('div');el.id='trophy-unlock-toast';
+  el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+  el.style.cssText='position:fixed;z-index:20;top:22px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 28px));padding:15px 18px;background:linear-gradient(135deg,#202b1b,#111810);border:1px solid #c5f36a;box-shadow:0 12px 45px #000b;color:#f1f0e8;font-family:Space Grotesk,sans-serif;display:flex;align-items:center;gap:14px;animation:trophyPop .28s ease-out';
+  const style=document.createElement('style');style.textContent='@keyframes trophyPop{from{opacity:0;transform:translate(-50%,-12px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}';
+  if(!document.getElementById('trophy-toast-style')){style.id='trophy-toast-style';document.head.append(style);}
+  const icon=document.createElement('div');icon.textContent=item.icon;icon.style.cssText='width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;background:#c5f36a18;border:1px solid #82966b;color:#c5f36a;font-size:25px';
+  const copy=document.createElement('div');copy.style.cssText='min-width:0;flex:1';
+  const eyebrow=document.createElement('div');eyebrow.textContent='TROPHY UNLOCKED  ·  '+item.tier;eyebrow.style.cssText='font:9px DM Mono,monospace;letter-spacing:1.5px;color:#c5f36a;margin-bottom:5px';
+  const name=document.createElement('div');name.textContent=item.name;name.style.cssText='font-size:18px;font-weight:700;line-height:1.2;margin-bottom:4px';
+  const desc=document.createElement('div');desc.textContent=item.desc;desc.style.cssText='font-size:12px;color:#b7c0aa;line-height:1.4';
+  copy.append(eyebrow,name,desc);el.append(icon,copy);document.body.append(el);
+  setTimeout(()=>{el.style.transition='opacity .25s,transform .25s';el.style.opacity='0';el.style.transform='translate(-50%,-10px)';setTimeout(()=>{el.remove();setTimeout(showNext,180);},260);},3600);
+ };
+ showNext();
+}
+function awardTrophy(id){
+ const def=TROPHY_DEFS.find(x=>x.id===id);if(!def)return;
+ const all=trophyStore();all[TROPHY_GAME]=all[TROPHY_GAME]||{};
+ if(all[TROPHY_GAME][id])return;
+ all[TROPHY_GAME][id]={unlockedAt:new Date().toISOString()};
+ try{localStorage.setItem('whiplash.trophies.v1',JSON.stringify(all));}catch(e){console.warn('Could not save trophy',e);}
+ showTrophyToast(def);
+ syncTrophiesWithAccount();
+}
+function checkTrophies(){
+ if(player.kills>=1)awardTrophy('first_kill');
+ if(player.kills>=10)awardTrophy('kills_10');
+ if(player.kills>=50)awardTrophy('kills_50');
+ if(player.wave>=5)awardTrophy('wave_5');
+ if(player.wave>=10)awardTrophy('wave_10');
+ if(player.score>=1000)awardTrophy('score_1000');
+}
+let enemies=[],shots=[],keys={},running=false,gameOver=false,paused=false,lastSpawn=0,spawnGap=1.5,yaw=0,pitch=0,mouseDown=false;
+let networkLastStatus='';
+
+function setNetworkStatus(message){const el=$('networkStatus');if(el)el.textContent=message;networkLastStatus=message;}
+function roomMembers(){if(!roomChannel)return[];const state=roomChannel.presenceState();return Object.values(state).flat();}
+function updateRoomHud(){const el=$('roomHud'),txt=$('roomHudText');if(!el||!txt)return;if(!roomChannel){el.classList.add('hidden');return;}const opponent=[...remotePlayers.values()][0],rivalKills=opponent?(remoteKillCounts[opponent.userId]||0):0,scoreline=multiplayerMode==='coop'?'TEAM KILLS '+(player.kills+rivalKills):'YOU '+player.kills+' / RIVAL '+rivalKills;txt.innerHTML='<b>'+escapeRoomText(multiplayerMode==='coop'?'CO-OP':'VERSUS')+'</b> · ROOM '+escapeRoomText(roomCode)+' · '+(opponent?escapeRoomText(opponent.username)+' · '+scoreline:'WAITING FOR PLAYER');el.classList.remove('hidden');}
+function escapeRoomText(value){return String(value||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function removeRemotePlayers(){for(const p of remotePlayers.values())scene.remove(p.group);remotePlayers.clear();remoteKillCounts={};updateRoomHud();}
+function makeRemoteAvatar(username){const group=new THREE.Group(),body=new THREE.Mesh(new THREE.BoxGeometry(.62,1.1,.42),new THREE.MeshStandardMaterial({color:0x8aa85d,emissive:0x263b16,flatShading:true})),head=new THREE.Mesh(new THREE.BoxGeometry(.48,.48,.42),new THREE.MeshStandardMaterial({color:0xc5f36a,flatShading:true}));body.position.y=.9;head.position.y=1.72;group.add(body,head);const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;const ctx=canvas.getContext('2d');ctx.fillStyle='#10170f';ctx.fillRect(0,0,512,96);ctx.fillStyle='#c5f36a';ctx.font='bold 42px monospace';ctx.textAlign='center';ctx.fillText(username.slice(0,18),256,64);const texture=new THREE.CanvasTexture(canvas),label=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true}));label.scale.set(3.2,.6,1);label.position.y=2.5;group.add(label);scene.add(group);return group;}
+function syncEnemySnapshot(payload){if(!payload||!Array.isArray(payload.enemies))return;if(Number.isFinite(payload.wave)&&payload.wave!==player.wave){player.wave=payload.wave;updateHud();checkTrophies();}const ids=new Set();for(const item of payload.enemies){ids.add(item.id);let enemy=enemies.find(e=>e.id===item.id);if(!enemy){makeEnemy();enemy=enemies[enemies.length-1];enemy.id=item.id;}enemy.group.position.set(Number(item.x)||0,0,Number(item.z)||0);enemy.hp=Number(item.hp)||1;}for(let i=enemies.length-1;i>=0;i--){if(!ids.has(enemies[i].id)){scene.remove(enemies[i].group);enemies.splice(i,1);}}if(ids.size)nextEnemyId=Math.max(nextEnemyId,Math.max(...ids)+1);}
+function updateRemotePlayer(payload){if(!payload||!payload.userId||payload.userId===roomIdentity?.userId)return;let remote=remotePlayers.get(payload.userId);if(!remote){remote={userId:payload.userId,username:payload.username||'Player',group:makeRemoteAvatar(payload.username||'Player'),kills:0};remotePlayers.set(payload.userId,remote);}remote.username=payload.username||remote.username;remote.group.position.set(Number(payload.x)||0,0,Number(payload.z)||0);remote.group.rotation.y=Number(payload.yaw)||0;remote.kills=Number(payload.kills)||0;remote.downed=!!payload.downed;remoteKillCounts[payload.userId]=remote.kills;updateRoomHud();}
+function syncRoomPresence(){if(!roomChannel)return;const members=roomMembers(),seen=new Set();for(const member of members){if(member.userId===roomIdentity?.userId)continue;seen.add(member.userId);updateRemotePlayer({userId:member.userId,username:member.username,x:0,z:0,yaw:0,kills:0});}for(const [id,p] of remotePlayers){if(!seen.has(id)){scene.remove(p.group);remotePlayers.delete(id);delete remoteKillCounts[id];}}updateRoomHud();if(roomHost&&members.length>=2&&!roomStarted){roomStarted=true;roomChannel.send({type:'broadcast',event:'match_start',payload:{mode:multiplayerMode}}).then(()=>reset());}}
+async function sendRoomEvent(event,payload){if(!roomChannel)return;try{await roomChannel.send({type:'broadcast',event,payload});}catch(e){console.warn('Room broadcast failed:',e);}}
+async function getBronzeIdentity(){const {data:{user},error:userError}=await trophySupabase.auth.getUser();if(userError)throw userError;if(!user)throw new Error('Sign in to your Whiplash account before playing online.');const {data,error}=await trophySupabase.from('profiles').select('username,plan_tier,plan_expires_at').eq('id',user.id).maybeSingle();if(error)throw error;if(!data?.username)throw new Error('Set a Whiplash username on your profile before joining online.');if(data.plan_tier!=='bronze'||!data.plan_expires_at||new Date(data.plan_expires_at).getTime()<=Date.now())throw new Error('Active Bronze is required for online multiplayer. Redeem a Bronze code on Whiplash Plans.');return{userId:user.id,username:data.username};}
+function makeRoomCode(){const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',bytes=new Uint8Array(6);crypto.getRandomValues(bytes);return Array.from(bytes,b=>alphabet[b%alphabet.length]).join('');}
+async function connectRoom(mode,code,isHost){if(roomChannel)await leaveRoom();setNetworkStatus('CHECKING WHIPLASH ACCOUNT...');try{roomIdentity=await getBronzeIdentity();roomHost=isHost;roomStarted=false;multiplayerMode=mode;roomCode=code.toUpperCase();await trophySupabase.realtime.setAuth();const channel=trophySupabase.channel('whiplash-lowpoly:'+roomCode,{config:{private:true,presence:{key:roomIdentity.userId},broadcast:{self:false}}});roomChannel=channel;
+ channel.on('presence',{event:'sync'},syncRoomPresence)
+ .on('broadcast',{event:'match_start'},({payload})=>{if(!roomHost&&!roomStarted){roomStarted=true;multiplayerMode=payload?.mode||multiplayerMode;setNetworkStatus('MATCH STARTING...');reset();}})
+ .on('broadcast',{event:'player_state'},({payload})=>{updateRemotePlayer(payload);})
+ .on('broadcast',{event:'enemy_hit'},({payload})=>{if(!payload||payload.attackerId===roomIdentity.userId)return;const target=enemies.find(e=>e.id===payload.enemyId);if(!target)return;target.hp--;if(target.hp<=0){scene.remove(target.group);enemies=enemies.filter(e=>e!==target);}})
+ .on('broadcast',{event:'enemy_state'},({payload})=>{if(!roomHost)syncEnemySnapshot(payload);})
+ .on('broadcast',{event:'player_damage'},({payload})=>{if(payload?.targetId===roomIdentity?.userId)damage(Number(payload.amount)||7);})
+ .subscribe((status,error)=>{if(status==='SUBSCRIBED'){setNetworkStatus('CONNECTED — WAITING FOR YOUR DUO PARTNER...');}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){setNetworkStatus('ROOM CONNECTION FAILED: '+(error?.message||status));}});
+ await new Promise((resolve,reject)=>{let done=false;const started=Date.now();const check=()=>{if(done)return;if(channel.state==='joined'){done=true;resolve();}else if(Date.now()-started>10000){done=true;reject(new Error('Could not connect to the room. Check Realtime access and try again.'));}else setTimeout(check,100);};check();});
+ await channel.track({userId:roomIdentity.userId,username:roomIdentity.username,mode:multiplayerMode});
+ await new Promise(resolve=>setTimeout(resolve,700));
+ const members=roomMembers();if(members.length>2){await leaveRoom();throw new Error('This room already has two players.');}
+ if(!isHost){const host=members.find(m=>m.userId!==roomIdentity.userId);if(!host){await leaveRoom();throw new Error('That room was not found or its host has left.');}multiplayerMode=host.mode||'coop';}
+ setNetworkStatus(isHost?'ROOM READY — SHARE THIS CODE WITH ONE BRONZE PLAYER.':'CONNECTED — WAITING FOR THE HOST TO START.');
+ $('roomCodeLabel').textContent=roomCode;$('roomInvite').classList.remove('hidden');updateRoomHud();syncRoomPresence();
+ }catch(error){console.error('Whiplash multiplayer connection failed:',error);setNetworkStatus(error.message||'Could not connect to multiplayer.');if(roomChannel)await leaveRoom();throw error;}}
+async function leaveRoom(){if(roomChannel){const old=roomChannel;roomChannel=null;try{await old.untrack();await trophySupabase.removeChannel(old);}catch(e){console.warn('Room disconnect:',e);}}multiplayerMode=null;roomCode='';roomHost=false;roomStarted=false;roomIdentity=null;removeRemotePlayers();$('roomInvite')?.classList.add('hidden');$('roomHud')?.classList.add('hidden');}
+async function startOnline(mode){try{const code=makeRoomCode();await connectRoom(mode,code,true);}catch(error){alert(error.message||'Could not create a multiplayer room.');}}
+async function joinOnline(){const code=$('roomCodeInput')?.value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code||'')){setNetworkStatus('Enter a valid 6-character room code.');return;}try{await connectRoom(null,code,false);}catch(error){alert(error.message||'Could not join that room.');}}
+$('createCoopBtn').addEventListener('click',()=>startOnline('coop'));
+$('createVersusBtn').addEventListener('click',()=>startOnline('versus'));
+$('joinRoomBtn').addEventListener('click',joinOnline);
+$('copyRoomCodeBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(roomCode);setNetworkStatus('ROOM CODE COPIED — SEND IT TO YOUR FRIEND.');}catch{setNetworkStatus('Room code: '+roomCode);}});
+$('leaveRoomBtn').addEventListener('click',async()=>{await leaveRoom();running=false;gameOver=false;$('start').classList.remove('hidden');setNetworkStatus('You left the online room.');});
+
+let mobileMode=false,mobileMoveX=0,mobileMoveY=0,mobileFiring=false,stickPointer=null,lookPointer=null,lastMobileShot=0;
+const mobileToggle=$('mobileMode'),mobileControls=$('mobileControls');
+try{mobileMode=localStorage.getItem('whiplash.lowpoly.mobile')==='1';}catch{}
+mobileToggle.checked=mobileMode;
+function setMobileMode(enabled){mobileMode=!!enabled;mobileControls.classList.toggle('active',mobileMode);$('hint')?.classList.toggle('hidden',mobileMode);try{localStorage.setItem('whiplash.lowpoly.mobile',mobileMode?'1':'0');}catch{}}
+mobileToggle.addEventListener('change',()=>setMobileMode(mobileToggle.checked));
+setMobileMode(mobileMode);
+function updateStick(e){const rect=$('stickBase').getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=42,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max;}mobileMoveX=dx/max;mobileMoveY=dy/max;$('stickKnob').style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';}
+$('stickBase').addEventListener('pointerdown',e=>{if(!mobileMode)return;stickPointer=e.pointerId;$('stickBase').setPointerCapture(e.pointerId);updateStick(e);e.preventDefault();});
+$('stickBase').addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)updateStick(e);});
+function releaseStick(e){if(e.pointerId!==stickPointer)return;stickPointer=null;mobileMoveX=mobileMoveY=0;$('stickKnob').style.transform='translate(-50%,-50%)';}
+$('stickBase').addEventListener('pointerup',releaseStick);$('stickBase').addEventListener('pointercancel',releaseStick);
+$('lookZone').addEventListener('pointerdown',e=>{if(!mobileMode||!running||paused)return;lookPointer=e.pointerId;$('lookZone').setPointerCapture(e.pointerId);$('lookZone').dataset.lastX=e.clientX;$('lookZone').dataset.lastY=e.clientY;e.preventDefault();});
+$('lookZone').addEventListener('pointermove',e=>{if(e.pointerId!==lookPointer)return;const dx=e.clientX-Number($('lookZone').dataset.lastX),dy=e.clientY-Number($('lookZone').dataset.lastY);$('lookZone').dataset.lastX=e.clientX;$('lookZone').dataset.lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-1.35,Math.min(1.35,pitch-dy*.004));camera.rotation.set(pitch,yaw,0,'YXZ');});
+function stopLook(e){if(e.pointerId===lookPointer)lookPointer=null;}
+$('lookZone').addEventListener('pointerup',stopLook);$('lookZone').addEventListener('pointercancel',stopLook);
+$('fireBtn').addEventListener('pointerdown',e=>{if(!mobileMode||!running||paused||gameOver)return;mobileFiring=true;shoot();lastMobileShot=performance.now();e.preventDefault();});
+function stopFire(){mobileFiring=false;}
+$('fireBtn').addEventListener('pointerup',stopFire);$('fireBtn').addEventListener('pointercancel',stopFire);$('fireBtn').addEventListener('pointerleave',stopFire);
+
+const raycaster=new THREE.Raycaster(),center=new THREE.Vector2(0,0);
+
+let audioCtx=null,sfxEnabled=localStorage.getItem('wiplash_game_sfx')!=='0';
+function audioReady(){if(!sfxEnabled)return null;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return audioCtx;}
+function unlockAudio(){if(!sfxEnabled)return;const c=audioReady();if(c&&c.state==='running')sfx('wave');}
+document.addEventListener('pointerdown',unlockAudio,{once:true});document.addEventListener('keydown',unlockAudio,{once:true});
+function tone(freq,duration=.08,type='square',volume=.035,slide=0){const c=audioReady();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,c.currentTime);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(25,freq+slide),c.currentTime+duration);g.gain.setValueAtTime(volume,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration);}
+function noise(duration=.09,volume=.025,filter=900){const c=audioReady();if(!c)return;const n=Math.floor(c.sampleRate*duration),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=filter;g.gain.value=volume;s.connect(f);f.connect(g);g.connect(c.destination);s.start();}
+function sfx(name){if(!sfxEnabled)return;if(name==='shot'){tone(180,.07,'sawtooth',.045,-115);noise(.045,.025,1500);}else if(name==='hit'){tone(420,.055,'triangle',.025,-180);}else if(name==='kill'){tone(620,.12,'square',.03,260);tone(930,.1,'sine',.018,160);}else if(name==='hurt'){tone(105,.22,'sawtooth',.06,-55);noise(.14,.035,400);}else if(name==='wave'){tone(330,.18,'triangle',.03,220);setTimeout(()=>tone(520,.2,'triangle',.03,210),110);}else if(name==='death'){tone(220,.5,'sawtooth',.05,-170);}}
+document.getElementById('trophyLink').addEventListener('click',()=>{location.href='/WhiplashNet/trophies.html?game=low-poly-infinite-shooter';});
+document.getElementById('soundToggle').textContent=sfxEnabled?'SFX ON':'SFX OFF';document.getElementById('soundToggle').addEventListener('click',()=>{sfxEnabled=!sfxEnabled;localStorage.setItem('wiplash_game_sfx',sfxEnabled?'1':'0');document.getElementById('soundToggle').textContent=sfxEnabled?'SFX ON':'SFX OFF';if(sfxEnabled){audioReady();sfx('wave');}});
+document.getElementById('versionSelect').addEventListener('change',e=>{if(e.target.value)location.href=e.target.value;});
+
+function enemyRandom(){if(!multiplayerMode)return Math.random();roomEnemySeed=(roomEnemySeed*1664525+1013904223)>>>0;return roomEnemySeed/4294967296;}
+function makeEnemy(){
+ const group=new THREE.Group();
+ const armor=new THREE.MeshStandardMaterial({color:0x354d55,roughness:.78,metalness:.18,flatShading:true});
+ const bronze=new THREE.MeshStandardMaterial({color:0xb96c3e,roughness:.9,flatShading:true});
+ const dark=mat(0x202b2c);
+ const glow=new THREE.MeshStandardMaterial({color:0xff593d,emissive:0xff2b12,emissiveIntensity:2.8,flatShading:true});
+ const core=new THREE.MeshStandardMaterial({color:0xc5f36a,emissive:0x78b92d,emissiveIntensity:1.8,flatShading:true});
+ const add=(geo,material,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;};
+ add(new THREE.DodecahedronGeometry(.67,0),armor,0,1.18,0,1,1.18,.8);
+ add(new THREE.BoxGeometry(.92,.68,.52),bronze,0,1.18,-.12);
+ add(new THREE.OctahedronGeometry(.28,0),core,0,1.2,-.43,1,1.15,.55);
+ add(new THREE.IcosahedronGeometry(.43,0),armor,0,1.98,-.04,1.15,.9,.9);
+ add(new THREE.BoxGeometry(.62,.16,.09),glow,0,2.02,-.45);
+ add(new THREE.ConeGeometry(.12,.34,5),bronze,0,2.48,.02);
+ for(const side of [-1,1]){
+  add(new THREE.DodecahedronGeometry(.34,0),bronze,side*.67,1.48,-.02,1.2,.85,1);
+  const arm=add(new THREE.BoxGeometry(.28,.78,.3),armor,side*.72,.94,-.04);arm.rotation.z=side*.13;
+  add(new THREE.BoxGeometry(.34,.24,.36),dark,side*.74,.48,-.08);
+  add(new THREE.BoxGeometry(.34,.64,.38),bronze,side*.25,.42,.02);
+  add(new THREE.BoxGeometry(.4,.18,.56),armor,side*.25,.12,-.08);
+  add(new THREE.ConeGeometry(.13,.42,4),glow,side*.9,1.62,.04,1,1,1);
+  add(new THREE.BoxGeometry(.18,.16,.08),core,side*.2,1.3,-.49);
+ }
+ add(new THREE.BoxGeometry(.58,.52,.34),dark,0,1.28,.43);
+ for(let j=0;j<3;j++)add(new THREE.BoxGeometry(.12,.12,.08),glow,(j-1)*.19,1.32,.62);
+ const a=enemyRandom()*Math.PI*2,d=19+enemyRandom()*8;
+ group.position.set(camera.position.x+Math.sin(a)*d,0,camera.position.z+Math.cos(a)*d);
+ scene.add(group);enemies.push({id:nextEnemyId++,group,hp:1+Math.floor(player.wave/4),speed:1.15+enemyRandom()*.3+player.wave*.065,attack:0,phase:enemyRandom()*6});
+}
+function toast(s){$('toast')?.remove();const el=document.createElement('div');el.id='toast';el.textContent=s;el.style.cssText='position:absolute;top:85px;left:50%;transform:translateX(-50%);font:10px DM Mono,monospace;color:#c5f36a;text-shadow:0 2px 8px #000';document.body.append(el);setTimeout(()=>el.remove(),1600);}
+function spawnWave(){for(let i=0;i<4+player.wave*2;i++)setTimeout(()=>{if(running&&!gameOver)makeEnemy();},i*380);lastSpawn=performance.now()/1000;spawnGap=Math.max(.48,1.35-player.wave*.035);toast('WAVE '+String(player.wave).padStart(2,'0'));sfx('wave');}
+function updateHud(){$('wave').textContent=String(player.wave).padStart(2,'0');$('score').textContent=String(player.score).padStart(4,'0');$('kills').textContent=player.kills;$('hptext').textContent=Math.max(0,Math.ceil(player.health));$('hpbar').style.width=Math.max(0,player.health)+'%';$('hpbar').style.background=player.health<30?'#ff805d':'#c5f36a';}
+function clearScene(){for(const e of enemies)scene.remove(e.group);for(const s of shots)scene.remove(s.mesh);enemies=[];shots=[];}
+function reset(){audioReady();awardTrophy('first_run');downed=false;clearScene();nextEnemyId=0;roomEnemySeed=roomCode?Array.from(roomCode).reduce((a,c)=>((a*31+c.charCodeAt(0))>>>0),2166136261):1;Object.assign(player,{health:100,score:0,kills:0,wave:1});camera.position.set(0,1.7,9);yaw=0;pitch=0;gameOver=false;paused=false;running=true;$('start').classList.add('hidden');$('over').classList.add('hidden');$('pause').classList.add('hidden');updateHud();spawnWave();if(!mobileMode)renderer.domElement.requestPointerLock?.();}
+function shoot(){if(!running||paused||gameOver||downed)return;raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(enemies.flatMap(e=>e.group.children),false);if(hits.length){const target=enemies.find(e=>e.group.children.includes(hits[0].object));if(target){target.hp--;if(roomChannel)sendRoomEvent('enemy_hit',{enemyId:target.id,attackerId:roomIdentity.userId,attackerUsername:roomIdentity.username});if(target.hp<=0){sfx('kill');scene.remove(target.group);enemies=enemies.filter(e=>e!==target);player.kills++;player.score+=100*player.wave;updateHud();checkTrophies();}else{sfx('hit');}}}sfx('shot');const flash=new THREE.Mesh(new THREE.SphereGeometry(.06,5,4),new THREE.MeshBasicMaterial({color:0xffe9a3}));flash.position.copy(camera.position).add(new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion));scene.add(flash);shots.push({mesh:flash,life:.05});}
+function damage(n){if(downed)return;player.health-=n;sfx('hurt');updateHud();if(player.health<=0){player.health=0;sfx('death');document.exitPointerLock?.();if(roomChannel){downed=true;$('finalStats').textContent='You are down. Your duo partner can keep fighting. Respawn when ready.';$('restartBtn').textContent='RESPAWN ↗';$('over').classList.remove('hidden');}else{gameOver=true;running=false;$('finalStats').textContent='You reached wave '+player.wave+', scored '+player.score+' and eliminated '+player.kills+' hostiles.';$('over').classList.remove('hidden');}}}
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'&&running&&!gameOver&&!document.pointerLockElement){paused=true;$('pause').classList.remove('hidden');}});document.addEventListener('keyup',e=>keys[e.code]=false);
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement&&running&&!paused){yaw-=e.movementX*.0022;pitch=Math.max(-1.35,Math.min(1.35,pitch-e.movementY*.0022));camera.rotation.set(pitch,yaw,0,'YXZ');}});
+renderer.domElement.addEventListener('click',()=>{if(running&&!paused&&!gameOver){if(document.pointerLockElement!==renderer.domElement)renderer.domElement.requestPointerLock?.();else shoot();}});
+document.addEventListener('mousedown',e=>{if(e.button===0&&document.pointerLockElement===renderer.domElement)mouseDown=true;});document.addEventListener('mouseup',()=>mouseDown=false);
+document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&running&&!gameOver&&!paused&&!downed){paused=true;$('pause').classList.remove('hidden');}});
+$('startBtn').onclick=async()=>{await leaveRoom();reset();};$('restartBtn').onclick=()=>{if(roomChannel){downed=false;player.health=100;camera.position.set(0,1.7,9);yaw=0;pitch=0;camera.rotation.set(0,0,0,'YXZ');$('over').classList.add('hidden');$('restartBtn').textContent='RUN IT BACK ↗';updateHud();if(!mobileMode)renderer.domElement.requestPointerLock?.();}else reset();};$('resumeBtn').onclick=()=>{paused=false;$('pause').classList.add('hidden');if(!mobileMode)renderer.domElement.requestPointerLock?.()};
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.04,(t-(loop.last||t))/1000);loop.last=t;if(running&&!paused&&!gameOver){if(!downed){const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),move=new THREE.Vector3();if(keys.KeyW)move.add(f);if(keys.KeyS)move.sub(f);if(keys.KeyD)move.add(r);if(keys.KeyA)move.sub(r);if(mobileMode){move.add(r.clone().multiplyScalar(mobileMoveX));move.add(f.clone().multiplyScalar(-mobileMoveY));}if(move.lengthSq())camera.position.add(move.normalize().multiplyScalar(7*dt));camera.position.x=THREE.MathUtils.clamp(camera.position.x,-27,27);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-27,27);}
+if(mouseDown&&document.pointerLockElement===renderer.domElement&&t-(loop.shot||0)>180){shoot();loop.shot=t;}if(mobileMode&&mobileFiring&&t-lastMobileShot>180){shoot();lastMobileShot=t;}
+if(roomChannel&&t-lastPlanCheck>15000){lastPlanCheck=t;getBronzeIdentity().catch(async()=>{await leaveRoom();toast('BRONZE INACTIVE — ONLINE ROOM CLOSED');});}
+if(roomChannel&&t-lastNetworkSend>100){lastNetworkSend=t;sendRoomEvent('player_state',{userId:roomIdentity.userId,username:roomIdentity.username,x:camera.position.x,z:camera.position.z,yaw,kills:player.kills,score:player.score,health:player.health,downed});if(roomHost)sendRoomEvent('enemy_state',{wave:player.wave,enemies:enemies.map(e=>({id:e.id,x:e.group.position.x,z:e.group.position.z,hp:e.hp}))});}
+if(!roomChannel||roomHost)for(const e of enemies){let targetPos=camera.position,targetId=roomIdentity?.userId||null,targetDistance=downed?Infinity:Math.hypot(camera.position.x-e.group.position.x,camera.position.z-e.group.position.z);if(roomChannel&&roomHost){for(const remote of remotePlayers.values()){if(remote.downed)continue;const d=Math.hypot(remote.group.position.x-e.group.position.x,remote.group.position.z-e.group.position.z);if(d<targetDistance){targetDistance=d;targetPos=remote.group.position;targetId=remote.userId;}}}if(!Number.isFinite(targetDistance))continue;const dx=targetPos.x-e.group.position.x,dz=targetPos.z-e.group.position.z,d=Math.hypot(dx,dz);if(d>1.55){e.group.position.x+=dx/d*e.speed*dt;e.group.position.z+=dz/d*e.speed*dt;e.group.rotation.y=Math.atan2(dx,dz);}else if(t/1000-e.attack>.8){if(!roomChannel||targetId===roomIdentity?.userId)damage(7);else sendRoomEvent('player_damage',{targetId,amount:7});e.attack=t/1000;}}
+for(let i=shots.length-1;i>=0;i--){shots[i].life-=dt;if(shots[i].life<=0){scene.remove(shots[i].mesh);shots.splice(i,1);}}
+if(enemies.length===0&&t/1000-lastSpawn>spawnGap&&(!roomChannel||roomHost)){player.wave++;updateHud();checkTrophies();spawnWave();}}
+renderer.render(scene,camera);}requestAnimationFrame(loop);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script>
+<script src="/WhiplashNet/assets/site-trust.js?v=1" defer></script></body></html>
