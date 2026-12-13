@@ -1,6 +1,8 @@
-# Wiplash Studios
+# Whiplash — website and WhiplashNet platform
 
-A responsive, construction-themed studio website with Supabase-backed player accounts.
+**Whiplash** is the public website and studio hub. **WhiplashNet** is the shared online platform behind the wider Whiplash ecosystem; it is not another name for the website. It provides connected online services such as player identity, profiles, game libraries, ownership, trophies, achievements and game-related data. The website is one client of WhiplashNet, alongside Whiplash games and future desktop/mobile applications.
+
+This repository contains the Whiplash website frontend and the current WhiplashNet-connected web features. The platform services are backed by Supabase; other Whiplash apps and games can use the same authenticated identity and shared data APIs when their integrations are implemented.
 
 ## Live features in the site code
 
@@ -36,7 +38,7 @@ In the GitHub repository, enable **Settings → Pages → Deploy from a branch �
 
 ## Shared identity for future games
 
-A future game client can authenticate against this same Supabase project and use the Supabase Auth user UUID as the stable Wiplash player ID. Use the official Supabase client for the game engine/platform and validate player sessions on trusted backend services. Never embed the service-role key in a website or game client.
+A future game client can authenticate against this same Supabase project and use the Supabase Auth user UUID as the stable WhiplashNet player ID. Use the official Supabase client for the game engine/platform and validate player sessions on trusted backend services. Never embed the service-role key in a website or game client.
 
 Game servers should be the trusted writers for `user_games` and `user_achievements`; clients must not be allowed to grant themselves game ownership or achievements. The current website only reads these collections.
 
@@ -51,3 +53,11 @@ The Announcements tab is powered by Supabase and includes studio news, upcoming-
 
 The Supabase migration `announcements_polls_and_attachments` creates the announcement and poll tables plus the public `announcement-files` Storage bucket (10 MB per file; PNG, JPG, WebP, PDF, TXT, and ZIP). A follow-up migration makes poll results publicly readable.
 \n\n## LOW POLY: INFINITE version archive\n\n- `play/low-poly-infinite.html` is the latest build (currently 1.1.0).\n- `play/versions/1.0.0.html` preserves the original launch build.\n- Keep every published version in its own immutable `play/versions/<version>.html` file; never replace an archived build. Add each new version to the selectors on the game details page and in the current game HUD.\n- Build 1.1.0 adds synthesized Web Audio sound effects, more detailed low-poly enemy models, and a redesigned arena with cover, towers, crystal landmarks, and a perimeter ring.\n
+
+## Product naming and architecture
+
+- **Whiplash**: the website, public-facing studio brand and web hub.
+- **WhiplashNet**: the connected online platform/service layer used by the website, games and Whiplash software. It is not the website's name.
+- **Whiplash apps and games**: clients that can authenticate with WhiplashNet and use the shared player identity and permitted online services.
+
+The intended player experience is one WhiplashNet account and player identity across supported Whiplash experiences. Profiles, game entitlements, trophies, achievements and other supported game data belong to the platform rather than to a single website. Integrations must be described as available only once they are actually implemented and tested in that client.
