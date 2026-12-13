@@ -5,7 +5,7 @@
 <div class="mobile-controls" id="mobileControls"><div class="look-zone" id="lookZone"></div><div class="stick-base" id="stickBase"><div class="stick-knob" id="stickKnob"></div></div><button class="fire-btn" id="fireBtn" type="button">FIRE</button><div class="mobile-hint">LEFT STICK MOVE · DRAG RIGHT TO AIM</div></div>
 <div class="overlay hidden" id="over"><div class="panel"><div class="eyebrow">/// RUN TERMINATED</div><h1>YOU WERE<br><span>OVERRUN.</span></h1><p id="finalStats">Your run has ended.</p><button class="btn" id="restartBtn">RUN IT BACK ↗</button><a class="secondary" href="/WhiplashNet/games/low-poly-infinite.html">← GAME DETAILS</a></div></div>
 <div class="overlay hidden" id="pause"><div class="panel"><div class="eyebrow">/// PAUSED</div><h1>TAKE A<br><span>BREATHER.</span></h1><p>The arena is waiting.</p><button class="btn" id="resumeBtn">RESUME ↗</button><a class="secondary" href="/WhiplashNet/games/low-poly-infinite.html">← EXIT TO GAME PAGE</a></div></div>
-<script type="module">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=id=>document.getElementById(id),scene=new THREE.Scene();scene.background=new THREE.Color(0x9ba98b);scene.fog=new THREE.Fog(0x9ba98b,22,75);
 const camera=new THREE.PerspectiveCamera(74,innerWidth/innerHeight,.1,120);camera.position.set(0,1.7,9);
@@ -35,6 +35,46 @@ const TROPHY_DEFS=[
  {id:'score_1000',name:'Four Digits',desc:'Earn 1,000 points in one run.',tier:'GOLD',icon:'★'}
 ];
 function trophyStore(){try{return JSON.parse(localStorage.getItem('whiplash.trophies.v1')||'{}')}catch{return {}}}
+
+const trophySupabase=window.supabase?.createClient('https://nwwrmrirecrbgqsvxmtv.supabase.co','sb_publishable_OyhoamHKxJRj46ACvGov8g_LH2-pvQ_');
+let trophySyncBusy=false;
+async function syncTrophiesWithAccount(){
+ if(!trophySupabase||trophySyncBusy)return;
+ trophySyncBusy=true;
+ try{
+  const {data:{session}}=await trophySupabase.auth.getSession();
+  if(!session?.user)return;
+  const slugs=TROPHY_DEFS.map(t=>TROPHY_GAME+':'+t.id);
+  const [{data:catalog,error:catalogError},{data:owned,error:ownedError}]=await Promise.all([
+   trophySupabase.from('achievements').select('id,slug').in('slug',slugs),
+   trophySupabase.from('user_achievements').select('achievement_id,unlocked_at').eq('user_id',session.user.id)
+  ]);
+  if(catalogError)throw catalogError;if(ownedError)throw ownedError;
+  const bySlug=Object.fromEntries((catalog||[]).map(x=>[x.slug,x]));
+  const unlockedIds=new Set((owned||[]).map(x=>x.achievement_id));
+  const all=trophyStore();all[TROPHY_GAME]=all[TROPHY_GAME]||{};
+  for(const t of TROPHY_DEFS){
+   const row=bySlug[TROPHY_GAME+':'+t.id];
+   if(row&&unlockedIds.has(row.id)&&!all[TROPHY_GAME][t.id]){
+    const remote=owned.find(x=>x.achievement_id===row.id);
+    all[TROPHY_GAME][t.id]={unlockedAt:remote?.unlocked_at||new Date().toISOString(),synced:true};
+   }
+  }
+  localStorage.setItem('whiplash.trophies.v1',JSON.stringify(all));
+  const pending=TROPHY_DEFS.filter(t=>all[TROPHY_GAME][t.id]&&bySlug[TROPHY_GAME+':'+t.id]&&!unlockedIds.has(bySlug[TROPHY_GAME+':'+t.id]));
+  if(pending.length){
+   const rows=pending.map(t=>({user_id:session.user.id,achievement_id:bySlug[TROPHY_GAME+':'+t.id].id,unlocked_at:all[TROPHY_GAME][t.id].unlockedAt||new Date().toISOString()}));
+   const {error}=await trophySupabase.from('user_achievements').insert(rows);
+   if(error&&error.code!=='23505')throw error;
+  }
+  console.info('Whiplash trophies synced:',session.user.id);
+ }catch(error){console.warn('Trophy cloud sync unavailable:',error.message||error);}
+ finally{trophySyncBusy=false;}
+}
+if(trophySupabase){
+ trophySupabase.auth.getSession().then(()=>syncTrophiesWithAccount()).catch(()=>{});
+ trophySupabase.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED')setTimeout(syncTrophiesWithAccount,0);});
+}
 let trophyToastQueue=[],trophyToastBusy=false;
 function showTrophyToast(def){
  trophyToastQueue.push(def);
@@ -65,6 +105,7 @@ function awardTrophy(id){
  all[TROPHY_GAME][id]={unlockedAt:new Date().toISOString()};
  try{localStorage.setItem('whiplash.trophies.v1',JSON.stringify(all));}catch(e){console.warn('Could not save trophy',e);}
  showTrophyToast(def);
+ syncTrophiesWithAccount();
 }
 function checkTrophies(){
  if(player.kills>=1)awardTrophy('first_kill');
