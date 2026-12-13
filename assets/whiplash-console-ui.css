@@ -1,0 +1,86 @@
+/* Whiplash Studios — clean, console-inspired site refresh.
+   Original Whiplash branding and content; visual direction inspired by modern game storefronts. */
+:root{
+ --bg:#f4f6f9;--panel:#fff;--panel2:#eef2f7;--line:#dce2ea;--ink:#151a22;--muted:#667181;
+ --lime:#0878d1;--orange:#e87538;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg)!important;color:var(--ink)!important}
+a{color:inherit}
+header,.top{background:rgba(255,255,255,.96)!important;color:var(--ink)!important;border-bottom:1px solid #dfe4eb!important;box-shadow:0 2px 14px #1522380a;backdrop-filter:blur(18px)}
+.brand,.brand small{color:var(--ink)}
+.brand small{opacity:.62}
+.brandmark,.mark{background:#0878d1!important;color:#fff!important;clip-path:none!important;border-radius:9px}
+.nav{gap:clamp(12px,2vw,28px)}
+.nav button,.mobile-menu{color:#475366!important;font-family:var(--sans)!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+.nav button:hover,.nav button.active{color:#0878d1!important}
+.btn{border:1px solid #cbd4df!important;border-radius:999px!important;background:#fff!important;color:#17202d!important;font-family:var(--sans)!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;padding:12px 21px!important;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.btn:hover{border-color:#0878d1!important;color:#0878d1!important;transform:translateY(-1px)}
+.btn.primary,.buy{background:#0878d1!important;border-color:#0878d1!important;color:#fff!important}
+.btn.primary:hover,.buy:hover{background:#0065b5!important;box-shadow:0 8px 22px #0878d133}
+main{max-width:1440px!important}
+.eyebrow,.mono{color:#0878d1!important}
+.hero{min-height:560px!important;gap:48px!important;padding-top:64px!important;padding-bottom:64px!important}
+.hero h1{font-size:clamp(48px,6vw,82px)!important;letter-spacing:-4px!important;line-height:.98!important}
+.hero h1 span,.info h1 span,h1 span{color:#0878d1!important}
+.hero p,.view-intro,.desc{color:#5f6b7b!important}
+.visual{height:430px!important;border:0!important;border-radius:20px!important;background:radial-gradient(circle at 72% 30%,#83c8ff 0 4%,transparent 24%),linear-gradient(135deg,#0a5ca6,#063568 58%,#101d38)!important;box-shadow:0 24px 60px #0b37652b}
+.visual:before{background:linear-gradient(135deg,transparent 40%,#ffffff13),repeating-linear-gradient(0deg,transparent 0 44px,#ffffff12 45px 46px),repeating-linear-gradient(90deg,transparent 0 44px,#ffffff12 45px 46px)!important}
+.sun{border-color:#bde5ff!important;box-shadow:0 0 0 24px #d8f0ff12,0 0 0 50px #d8f0ff0a!important}
+.crane,.crane:before,.crane:after{background:#d9f1ff!important}.hook{background:#ffbd7b!important}.hook:after{border-color:#ffbd7b!important}
+.building{border-color:#bde5ff!important;background:repeating-linear-gradient(90deg,#ffffff15 0 37px,transparent 38px 47px),linear-gradient(#2d83c8,#103c70)!important}
+.visual-label,.visual-code{color:#e6f5ff!important}
+.ticker{border-color:var(--line)!important;color:#596779!important;background:#fff!important}
+.ticker span{color:#0878d1!important}
+.section{border-color:var(--line)!important}
+.section h2,.jupiter-copy h2{color:#151a22}
+.card,.blueprint,.dashpanel,.side,.announcement-composer,.announcement-post{background:#fff!important;border-color:#dce2ea!important;border-radius:16px!important;box-shadow:0 8px 24px #15223808}
+.card{padding:27px!important;transition:transform .2s,box-shadow .2s}
+.card:hover,.game-store-card:hover{transform:translateY(-4px)!important;box-shadow:0 16px 34px #15223816}
+.card .number,.spec b,.profile-stat b{color:#0878d1!important}
+.tag{border-color:#b8d8f2!important;color:#086dbb!important;background:#eaf5ff!important;border-radius:999px!important;padding:7px 11px!important}
+.progress{background:#e6ebf1!important}.progress i{background:#0878d1!important}
+.spec{background:#fff!important;border-color:#dce2ea!important;border-radius:12px!important}
+.spec span{color:#667181!important}
+.jupiter-teaser{border:1px solid #c8dff3!important;border-radius:18px!important;background:radial-gradient(ellipse at 82% 50%,#5db3f21c,transparent 42%),linear-gradient(120deg,#f4faff,#fff)!important;box-shadow:0 12px 32px #1522380a}
+.jupiter-teaser:before{background:repeating-linear-gradient(0deg,transparent 0 27px,#0878d10a 28px 29px)!important}
+.jupiter-stamp{border-color:#a9cde9!important;color:#0878d1!important}
+.jupiter-art .planet-line,.jupiter-art .fine-line,.jupiter-art .storm-line{stroke:#0878d1!important}
+.jupiter-art .storm-line{fill:#0878d111!important}.jupiter-art .planet-dot{fill:#0878d1!important}
+.game-store-card{border:1px solid #d5e0eb!important;border-radius:18px!important;background:#fff!important;box-shadow:0 12px 32px #1522380a!important;overflow:hidden}
+.game-store-art{background:radial-gradient(ellipse at 50% 42%,#72c2ff55,transparent 58%),linear-gradient(155deg,#d9efff,#175b94 75%)!important}
+.game-store-art:before{background:linear-gradient(transparent 65%,#07335c),repeating-linear-gradient(0deg,transparent 0 34px,#ffffff24 35px 36px),repeating-linear-gradient(90deg,transparent 0 34px,#ffffff1c 35px 36px)!important}
+.game-store-copy h3{color:#151a22}
+.game-store-copy h3 span{color:#0878d1!important}
+.view h1{letter-spacing:-2px!important}
+.view.active{animation:whipFade .24s ease both}
+@keyframes whipFade{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}
+.side button{color:#596779!important;font-family:var(--sans)!important;font-weight:600!important}
+.side button.active,.side button:hover{color:#0878d1!important}
+.empty{border-color:#cbd7e3!important;border-radius:14px!important;background:#fff!important}
+.empty .symbol{color:#0878d1!important}
+.field{color:#586678!important}.field input,.announcement-composer input,.announcement-composer textarea,.announcement-composer select{background:#f7f9fc!important;color:#17202d!important;border:1px solid #d5dde7!important;border-radius:9px!important}
+.field input:focus{border-color:#0878d1!important}
+.overlay{background:#111a28b8!important;backdrop-filter:blur(7px)}
+.modal{background:#fff!important;color:#151a22!important;border:1px solid #dce2ea!important;border-radius:18px!important;box-shadow:0 24px 70px #061a3040}
+.modal p,.notice{color:#647184}
+.close{color:#596779!important}
+.notice{border-left-color:#e87538!important;background:#fff4ec!important;border-radius:0 8px 8px 0}
+.profile-cover{border-radius:14px 14px 0 0}
+.profile-avatar{border-color:#fff!important;border-radius:14px!important}
+.profile-stat{background:#fff;border-color:#dce2ea!important;border-radius:10px}
+footer{color:#667181!important;border-top:1px solid #dce2ea!important}
+.whipcha-modal .whipcha-box{background:#f7f9fc!important;border-color:#dce2ea!important}
+.whipcha-modal .whipcha-question{color:#151a22!important}
+.whipcha-modal .whipcha-answer,.whipcha-modal .whipcha-actions button{background:#fff!important;color:#151a22!important;border-color:#dce2ea!important;border-radius:8px}
+.whipcha-modal .whipcha-actions .whipcha-submit{background:#0878d1!important;color:#fff!important;border-color:#0878d1!important}
+@media(max-width:760px){
+ header,.top{height:auto!important;min-height:68px;padding:12px 18px!important;gap:10px}
+ .actions .btn{padding:9px 14px!important}
+ .hero{padding:42px 0!important;gap:28px!important}
+ .hero h1{letter-spacing:-2px!important}
+ .visual{height:280px!important;border-radius:14px!important}
+ .section{padding:56px 0!important}
+ .jupiter-teaser{border-radius:14px!important}
+ .game-store-card{border-radius:14px!important}
+}
