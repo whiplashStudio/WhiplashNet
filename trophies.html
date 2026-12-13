@@ -10,9 +10,10 @@
 <div class="summary"><div class="count" id="unlocked">0 / 7<small>TROPHIES UNLOCKED</small></div><div class="progress"><i id="bar"></i></div><div class="mono" id="percent">0% COMPLETE</div></div>
 <div class="filters"><button class="active" data-filter="all">ALL TROPHIES</button><button data-filter="low-poly-infinite-shooter">LOW POLY: INFINITE</button><button data-filter="unlocked">UNLOCKED</button><button data-filter="locked">LOCKED</button></div>
 <div class="section-label" id="heading">/// ALL GAMES · TROPHY LIST</div><div class="grid" id="grid"></div>
-<p class="intro" style="margin-top:25px;font-size:11px">Trophy progress is currently saved in this browser on this device. Clearing browser data or switching devices may reset or hide your collection. Account-linked cloud syncing can be added separately.</p>
+<p class="intro" id="syncStatus" style="margin-top:25px;font-size:11px">Checking player account and cloud trophy sync…</p>
 </main>
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const trophyCloud=window.supabase.createClient("https://nwwrmrirecrbgqsvxmtv.supabase.co","sb_publishable_OyhoamHKxJRj46ACvGov8g_LH2-pvQ_");
 const games=[{slug:'low-poly-infinite-shooter',name:'LOW POLY: INFINITE',url:'/WhiplashNet/games/low-poly-infinite.html',items:[
 {id:'first_run',name:'Drop In',desc:'Start your first run.',tier:'BRONZE',icon:'▶'},
 {id:'first_kill',name:'First Blood',desc:'Eliminate your first sentinel.',tier:'BRONZE',icon:'✦'},
@@ -34,5 +35,40 @@ function render(){
  document.getElementById('grid').innerHTML=list.length?list.map(({g,t,got})=>'<article class="trophy '+(got?'':'locked')+'"><div class="icon">'+(got?t.icon:'?')+'</div><div><h3>'+t.name+'</h3><p>'+t.desc+'</p><div class="meta">'+t.tier+' · '+g.name+(got?' · UNLOCKED':' · LOCKED')+'</div></div></article>').join(''):'<div class="empty">No trophies in this view yet. Jump into a game and start earning them.</div>';
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;history.replaceState(null,'',filter==='all'?location.pathname:'?game='+filter);render();}));
-render();window.addEventListener('storage',render);
+
+async function syncCloudTrophies(){
+ const status=document.getElementById('syncStatus');
+ try{
+  const {data:{session}}=await trophyCloud.auth.getSession();
+  if(!session?.user){status.textContent='Sign in on the Whiplash Studios homepage to sync trophies across devices. Until then, progress stays in this browser.';render();return;}
+  status.textContent='Syncing trophies for your signed-in player account…';
+  const game=games[0],slugs=game.items.map(t=>game.slug+':'+t.id);
+  const [{data:catalog,error:catalogError},{data:owned,error:ownedError}]=await Promise.all([
+   trophyCloud.from('achievements').select('id,slug').in('slug',slugs),
+   trophyCloud.from('user_achievements').select('achievement_id,unlocked_at').eq('user_id',session.user.id)
+  ]);
+  if(catalogError)throw catalogError;if(ownedError)throw ownedError;
+  const bySlug=Object.fromEntries((catalog||[]).map(x=>[x.slug,x]));
+  const ownedIds=new Set((owned||[]).map(x=>x.achievement_id));
+  const saved=data();saved[game.slug]=saved[game.slug]||{};
+  for(const t of game.items){
+   const row=bySlug[game.slug+':'+t.id];
+   if(row&&ownedIds.has(row.id)){
+    const remote=owned.find(x=>x.achievement_id===row.id);
+    saved[game.slug][t.id]=saved[game.slug][t.id]||{unlockedAt:remote?.unlocked_at||new Date().toISOString(),synced:true};
+   }
+  }
+  localStorage.setItem('whiplash.trophies.v1',JSON.stringify(saved));
+  const pending=game.items.filter(t=>saved[game.slug][t.id]&&bySlug[game.slug+':'+t.id]&&!ownedIds.has(bySlug[game.slug+':'+t.id].id));
+  if(pending.length){
+   const rows=pending.map(t=>({user_id:session.user.id,achievement_id:bySlug[game.slug+':'+t.id].id,unlocked_at:saved[game.slug][t.id].unlockedAt||new Date().toISOString()}));
+   const {error}=await trophyCloud.from('user_achievements').insert(rows);
+   if(error&&error.code!=='23505')throw error;
+  }
+  status.textContent='Cloud sync active · signed in as '+(session.user.email||'your player account')+'. Your unlocked trophies are linked to this account.';
+  render();
+ }catch(error){status.textContent='Cloud sync could not complete: '+(error.message||'connection error')+'. Your local trophies are still saved on this device.';console.error(error);}
+}
+render();syncCloudTrophies();trophyCloud.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED')setTimeout(syncCloudTrophies,0);});window.addEventListener('storage',render);
+
 </script><script src="/WhiplashNet/assets/site-trust.js?v=1" defer></script></body></html>
