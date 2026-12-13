@@ -7,6 +7,27 @@
 <div class="overlay hidden" id="pause"><div class="panel"><div class="eyebrow">/// PAUSED</div><h1>TAKE A<br><span>BREATHER.</span></h1><p>The arena is waiting.</p><button class="btn" id="resumeBtn">RESUME ↗</button><a class="secondary" href="/WhiplashNet/games/low-poly-infinite.html">← EXIT TO GAME PAGE</a></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script type="module">
 import * as THREE from '/WhiplashNet/assets/vendor/three.module.js';
+const accessClient=window.supabase.createClient('https://nwwrmrirecrbgqsvxmtv.supabase.co','sb_publishable_OyhoamHKxJRj46ACvGov8g_LH2-pvQ_');
+async function verifyGameAccess(){
+ try{
+  const [{data:{user},error:authError},{data:game,error:gameError}]=await Promise.all([accessClient.auth.getUser(),accessClient.from('games').select('price_label').eq('slug','low-poly-infinite-shooter').eq('is_published',true).maybeSingle()]);
+  if(authError)throw authError;if(gameError)throw gameError;if(!game)throw new Error('This game is not currently published.');
+  if(String(game.price_label||'').toLowerCase()==='free')return true;
+  if(!user)throw new Error('Sign in with your Whiplash account to check your game access.');
+  const [{data:profile,error:profileError},{data:owned,error:ownedError}]=await Promise.all([
+   accessClient.from('profiles').select('plan_tier,plan_expires_at,plan_cancelled_at').eq('id',user.id).maybeSingle(),
+   accessClient.from('user_games').select('game_id,games!inner(slug)').eq('user_id',user.id).eq('games.slug','low-poly-infinite-shooter').maybeSingle()
+  ]);
+  if(profileError)throw profileError;if(ownedError)throw ownedError;
+  const silverActive=profile?.plan_tier==='silver'&&profile.plan_expires_at&&new Date(profile.plan_expires_at).getTime()>Date.now()&&!profile.plan_cancelled_at;
+  if(owned||silverActive)return true;
+  throw new Error('This game requires an active Silver membership or an existing library copy. Visit Whiplash Plans to activate Silver.');
+ }catch(error){
+  document.body.innerHTML='<main style="min-height:100vh;display:grid;place-items:center;padding:28px;background:#171916;color:#f1f0e8;font:15px system-ui"><section style="max-width:520px;border:1px solid #59614d;background:#20231f;padding:28px"><p style="color:#c5f36a;font:11px monospace;letter-spacing:2px">/// WHIPLASH GAME ACCESS</p><h1 style="font-size:30px">Membership access required</h1><p style="color:#a3a99b;line-height:1.7">'+String(error.message||'Could not verify game access.')+'</p><a href="/WhiplashNet/#plans" style="display:inline-block;margin-top:12px;padding:12px 16px;background:#c5f36a;color:#171916;text-decoration:none;font:12px monospace">VIEW WHIPLASH PLANS ↗</a><p><a href="/WhiplashNet/games/low-poly-infinite.html" style="color:#c5f36a">Back to game page</a></p></section></main>';
+  throw error;
+ }
+}
+await verifyGameAccess();
 const $=id=>document.getElementById(id),scene=new THREE.Scene();scene.background=new THREE.Color(0x9ba98b);scene.fog=new THREE.Fog(0x9ba98b,22,75);
 const camera=new THREE.PerspectiveCamera(74,innerWidth/innerHeight,.1,120);camera.position.set(0,1.7,9);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
